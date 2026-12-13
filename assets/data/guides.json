@@ -1,0 +1,996 @@
+{
+  "petGroups": {
+    "Mamalia": [
+      "Kucing",
+      "Anjing",
+      "Kelinci",
+      "Hamster",
+      "Marmut"
+    ],
+    "Unggas & Burung": [
+      "Burung Kicau",
+      "Ayam Hias",
+      "Bebek"
+    ],
+    "Akuatik & Ikan": [
+      "Ikan Cupang",
+      "Ikan Mas Koki",
+      "Ikan Guppy",
+      "Kura-kura Air"
+    ],
+    "Reptil & Eksotis": [
+      "Gecko",
+      "Sugar Glider",
+      "Landak Mini"
+    ]
+  },
+  "petTypes": [
+    "Kucing",
+    "Anjing",
+    "Kelinci",
+    "Hamster",
+    "Marmut",
+    "Burung Kicau",
+    "Ayam Hias",
+    "Bebek",
+    "Ikan Cupang",
+    "Ikan Mas Koki",
+    "Ikan Guppy",
+    "Kura-kura Air",
+    "Gecko",
+    "Sugar Glider",
+    "Landak Mini"
+  ],
+  "categories": [
+    "Semua",
+    "Nutrisi",
+    "Kebersihan",
+    "Aktivitas",
+    "Kesehatan Dasar"
+  ],
+  "featuredGuideId": "anjing-jalan",
+  "popularGuideIds": [
+    "kucing-bulu",
+    "kelinci-hay",
+    "hamster-bedding",
+    "cupang-air"
+  ],
+  "guides": [
+    {
+      "id": "kucing-bulu",
+      "petType": "Kucing",
+      "petGroup": "Mamalia",
+      "category": "Kebersihan",
+      "title": "Cara menyikat bulu kucing",
+      "summary": "Membantu mengurangi gumpalan bulu (hairball) dan menjaga bulu tetap berkilau.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/cat.jpg",
+      "materials": [
+        "Sikat bulu lembut atau sisir bergerigi halus",
+        "Camilan kesukaan kucing untuk penguatan positif",
+        "Handuk bersih atau sarung tangan pembersih bulu rontok"
+      ],
+      "steps": [
+        "Ajak kucing duduk tenang sambil dielus perlahan agar merasa aman.",
+        "Mulai menyikat searah tumbuhnya bulu dari tengkuk hingga punggung.",
+        "Gunakan tekanan lembut pada area perut dan ekor yang lebih sensitif.",
+        "Beri camilan kecil di akhir sesi sebagai hadiah kerja sama."
+      ],
+      "note": "Hentikan penyikatan bila kucing mengibaskan ekor cepat atau mulai menggeram tanda tidak nyaman."
+    },
+    {
+      "id": "kucing-minum",
+      "petType": "Kucing",
+      "petGroup": "Mamalia",
+      "category": "Nutrisi",
+      "title": "Menyiapkan tempat minum kucing",
+      "summary": "Kucing menyukai air segar mengalir untuk mencegah dehidrasi dan masalah saluran kemih.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/cat.jpg",
+      "materials": [
+        "Mangkuk keramik lebar atau water fountain",
+        "Air minum matang bersuhu ruang",
+        "Spons khusus tempat minum hewan"
+      ],
+      "steps": [
+        "Cuci mangkuk setiap hari agar tidak berlendir.",
+        "Letakkan tempat minum jauh dari kotak pasir dan wadah pakan.",
+        "Isi air segar hingga hampir penuh agar kumis kucing tidak terbentur dinding wadah."
+      ],
+      "note": "Kucing jarang minum jika wadah ditaruh terlalu dekat dengan tempat buang kotoran."
+    },
+    {
+      "id": "kucing-main",
+      "petType": "Kucing",
+      "petGroup": "Mamalia",
+      "category": "Aktivitas",
+      "title": "Bermain bersama kucing",
+      "summary": "Stimulasi naluri berburu menjaga berat badan ideal dan mencegah stres di dalam ruangan.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/cat.jpg",
+      "materials": [
+        "Mainan bulu tongkat (feather wand)",
+        "Bola kecil atau boneka penggigit"
+      ],
+      "steps": [
+        "Gerakkan mainan bulu meniru gerakan serangga atau burung kecil.",
+        "Biarkan kucing mengintai, menerkam, dan menangkap mainan secara berkala.",
+        "Selesaikan sesi dengan membiarkan kucing menangkap mangsa agar tidak frustrasi."
+      ],
+      "note": "Sesi bermain 10-15 menit dua kali sehari sudah cukup membakar energi kucing rumahan."
+    },
+    {
+      "id": "anjing-jalan",
+      "petType": "Anjing",
+      "petGroup": "Mamalia",
+      "category": "Aktivitas",
+      "title": "Jalan santai bersama anjing",
+      "summary": "Rute teratur membantu kesehatan jantung, pencernaan, dan kestabilan emosi anjing.",
+      "readingMinutes": 5,
+      "imagePath": "assets/images/dog.jpg",
+      "materials": [
+        "Tali kekang (harness) dada yang pas",
+        "Kantong kotoran ramah lingkungan",
+        "Botol minum portabel untuk hewan"
+      ],
+      "steps": [
+        "Pasang harness dengan menyisakan ruang dua jari agar tidak mencekik.",
+        "Pilih waktu teduh di pagi atau sore hari untuk melindungi telapak kaki dari aspal panas.",
+        "Biarkan anjing mengendus sesekali sebagai stimulasi mental sebelum melanjutkan jalan."
+      ],
+      "note": "Jika aspal terlalu panas saat ditempelkan punggung tangan selama 5 detik, tunda jalan kaki."
+    },
+    {
+      "id": "anjing-gigi",
+      "petType": "Anjing",
+      "petGroup": "Mamalia",
+      "category": "Kesehatan Dasar",
+      "title": "Menjaga kebersihan gigi anjing",
+      "summary": "Mencegah karang gigi dan bau mulut dengan sikat gigi khusus hewan.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/dog.jpg",
+      "materials": [
+        "Pasta gigi khusus hewan beraroma daging",
+        "Sikat gigi jari atau sikat berbulu lembut"
+      ],
+      "steps": [
+        "Perkenalkan rasa pasta gigi pada jari Anda selama beberapa hari pertama.",
+        "Buka bibir samping anjing perlahan tanpa memaksa membuka mulut lebar-lebar.",
+        "Sikat permukaan luar gigi dengan gerakan melingkar lembut dari taring ke geraham."
+      ],
+      "note": "Jangan pernah gunakan pasta gigi manusia karena kandungan detergen dan fluoride berbahaya jika tertelan."
+    },
+    {
+      "id": "anjing-nutrisi",
+      "petType": "Anjing",
+      "petGroup": "Mamalia",
+      "category": "Nutrisi",
+      "title": "Porsi makan seimbang & jadwal anjing",
+      "summary": "Menakar makanan kering dan basah sesuai usia, bobot, dan tingkat keaktifan anjing.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/dog.jpg",
+      "materials": [
+        "Makanan anjing berkualitas (dry/wet food)",
+        "Timbangan dapur atau cangkir takar pakan",
+        "Mangkuk stainless steel anti slip"
+      ],
+      "steps": [
+        "Timbang porsi pakan harian berdasarkan panduan berat badan ideal anjing.",
+        "Bagi jatah pakan menjadi 2 kali makan untuk anjing dewasa (pagi dan sore).",
+        "Sediakan selalu air minum bersih segar di sebelah mangkuk pakan."
+      ],
+      "note": "Hindari memberikan tulang matang yang mudah remuk, bawang, cokelat, atau anggur yang beracun bagi anjing."
+    },
+    {
+      "id": "kelinci-hay",
+      "petType": "Kelinci",
+      "petGroup": "Mamalia",
+      "category": "Nutrisi",
+      "title": "Kebutuhan rumput hay untuk kelinci",
+      "summary": "Rumput kering berserat tinggi adalah komponen utama penunjang sistem cerna kelinci.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/rabbit.jpg",
+      "materials": [
+        "Timothy hay segar berwarna hijau wangi",
+        "Rak atau wadah hay gantung",
+        "Wadah air bersih berpenutup"
+      ],
+      "steps": [
+        "Isi rak hay hingga penuh agar kelinci dapat mengunyah kapan saja sepanjang hari.",
+        "Periksa apakah hay berjamur atau berdebu sebelum diberikan ke kandang.",
+        "Letakkan rak hay dekat kotak buang kotoran karena kelinci suka mengunyah saat buang air."
+      ],
+      "note": "Rumput hay menyumbang setidaknya 80 persen menu harian kelinci untuk mengikis gigi yang terus tumbuh dan menjaga saluran cerna."
+    },
+    {
+      "id": "kelinci-litter",
+      "petType": "Kelinci",
+      "petGroup": "Mamalia",
+      "category": "Kebersihan",
+      "title": "Membersihkan kotak pasir kelinci",
+      "summary": "Rutinitas sederhana agar area tinggal kelinci tetap kering dan bebas bau.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/rabbit.jpg",
+      "materials": [
+        "Kotak kotoran plastik tepian rendah",
+        "Pelet kayu atau kertas serap ramah kelinci",
+        "Cuka putih dan air untuk pembersih kerak urin"
+      ],
+      "steps": [
+        "Buang alas kotoran yang basah setiap hari.",
+        "Semprot dasar kotak dengan larutan cuka putih encer untuk melarutkan endapan kalsium.",
+        "Keringkan kotak lalu lapisi kembali dengan pelet serap dan segenggam hay segar."
+      ],
+      "note": "Hindari pasir bentonit menggumpal atau serbuk kayu pinus beraroma tajam karena serpihannya dapat mengganggu pernapasan kelinci."
+    },
+    {
+      "id": "kelinci-kuku",
+      "petType": "Kelinci",
+      "petGroup": "Mamalia",
+      "category": "Kesehatan Dasar",
+      "title": "Cara aman memotong kuku kelinci",
+      "summary": "Mencegah kuku melengkung menusuk bantalan kaki dan menghindari luka goresan.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/rabbit.jpg",
+      "materials": [
+        "Gunting kuku khusus hewan kecil",
+        "Senter kecil untuk melihat pembuluh darah (quick)",
+        "Tepung maizena atau serbuk hemostatik jika berdarah"
+      ],
+      "steps": [
+        "Bungkus kelinci dengan handuk lembut (bunny burrito) agar tenang dan tidak meronta.",
+        "Keluarkan satu kaki perlahan dan sorot kuku dengan senter untuk mencari garis merah pembuluh darah.",
+        "Potong hanya ujung putih bening sekitar 2 mm di depan garis pembuluh darah."
+      ],
+      "note": "Jangan memotong terlalu dekat ke pangkal kuku karena akan menimbulkan rasa sakit dan pendarahan."
+    },
+    {
+      "id": "hamster-bedding",
+      "petType": "Hamster",
+      "petGroup": "Mamalia",
+      "category": "Kebersihan",
+      "title": "Memilih bedding & kebersihan kandang hamster",
+      "summary": "Alas kandang tebal memungkinkan hamster menyalurkan naluri alami menggali liang.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/hamster.jpg",
+      "materials": [
+        "Bedding kertas bebas debu (paper based bedding)",
+        "Serokan kotoran kecil",
+        "Wadah pasir mandi khusus hewan pengerat (tanpa kalsium)"
+      ],
+      "steps": [
+        "Tebarkan bedding setebal minimal 8-10 cm agar hamster bisa membuat terowongan tidur.",
+        "Lakukan spot-cleaning harian pada sudut kandang yang basah terkena urin.",
+        "Ganti menyeluruh hanya sebagian bedding tiap dua minggu agar aroma familiar tetap tertinggal."
+      ],
+      "note": "Hindari serbuk kayu pinus/cedar tanpa proses desinfeksi karena minyak alaminya berbahaya bagi saluran napas hamster."
+    },
+    {
+      "id": "hamster-pakan",
+      "petType": "Hamster",
+      "petGroup": "Mamalia",
+      "category": "Nutrisi",
+      "title": "Nutrisi seimbang biji & sayur hamster",
+      "summary": "Kombinasi biji-bijian bernutrisi dan sayuran segar menjaga kesehatan gigi dan saluran cerna.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/hamster.jpg",
+      "materials": [
+        "Campuran pakan biji hamster berkualitas rendah gula",
+        "Sayuran hijau kering atau segar (seperti brokoli/wortel sedikit)",
+        "Botol minum gantung dengan bola penyumbat anti bocor"
+      ],
+      "steps": [
+        "Beri 1-2 sendok teh pakan bijian per hari sesuai ukuran ras hamster.",
+        "Sembunyikan sebagian pakan di bawah bedding (scatter feeding) agar hamster aktif mencari makan.",
+        "Periksa kantung pipi dan tempat penyimpanan pakan agar sisa makanan segar tidak membusuk."
+      ],
+      "note": "Batasi pemberian kuaci dan kacang berlemak tinggi agar hamster tidak mengalami obesitas."
+    },
+    {
+      "id": "hamster-roda",
+      "petType": "Hamster",
+      "petGroup": "Mamalia",
+      "category": "Aktivitas",
+      "title": "Roda putar aman tanpa jeruji untuk hamster",
+      "summary": "Hamster bisa berlari hingga beberapa kilometer di malam hari untuk menjaga kebugaran tubuh.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/hamster.jpg",
+      "materials": [
+        "Roda putar permukaan solid (diameter min. 20 cm)",
+        "Minyak kelapa nabati jika poros roda berderit"
+      ],
+      "steps": [
+        "Pilih roda putar berpermukaan datar tanpa jeruji kawat agar kaki hamster tidak terjepit.",
+        "Pastikan diameter roda cukup besar sehingga punggung hamster tidak melengkung saat berlari.",
+        "Pasang roda dengan kokoh pada alas kandang agar tidak mudah terguling."
+      ],
+      "note": "Roda berjeruji kawat sangat berbahaya karena dapat mematahkan kaki kecil hamster."
+    },
+    {
+      "id": "marmut-vitc",
+      "petType": "Marmut",
+      "petGroup": "Mamalia",
+      "category": "Nutrisi",
+      "title": "Kebutuhan vitamin C harian untuk marmut",
+      "summary": "Marmut tidak dapat memproduksi vitamin C sendiri dan wajib mendapat asupan harian dari makanan.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/guineapig.jpg",
+      "materials": [
+        "Paprika manis hijau atau kuning",
+        "Rumput timothy hay segar tanpa batas",
+        "Pelet khusus marmut yang difortifikasi vitamin C stabil"
+      ],
+      "steps": [
+        "Sajikan sepotong kecil paprika segar kaya vitamin C setiap pagi.",
+        "Pastikan mangkuk hay selalu penuh sepanjang hari untuk menjaga peristaltik usus.",
+        "Ganti pelet yang tersisa setiap hari agar kandungan vitamin tidak teroksidasi udara."
+      ],
+      "note": "Kekurangan vitamin C dapat memicu penyakit scurvy yang membuat sendi bengkak dan bulu rontok."
+    },
+    {
+      "id": "marmut-kandang",
+      "petType": "Marmut",
+      "petGroup": "Mamalia",
+      "category": "Kebersihan",
+      "title": "Menjaga alas fleece kandang marmut",
+      "summary": "Alas kain fleece menjaga telapak kaki marmut yang sensitif dari infeksi bumblefoot.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/guineapig.jpg",
+      "materials": [
+        "Kain fleece dengan lapisan penyerap (puppy pad/handuk) di bawahnya",
+        "Sapu mini atau serokan kotoran",
+        "Detergen cair hipoalergenik tanpa pewangi"
+      ],
+      "steps": [
+        "Sapu kotoran butiran kering marmut minimal 2 kali sehari.",
+        "Ganti lapisan penyerap dan kain fleece setiap 3-4 hari sebelum tercium bau pesing.",
+        "Cuci kain menggunakan air hangat dan cuka putih untuk membunuh kuman tanpa zat kimia keras."
+      ],
+      "note": "Jangan biarkan lantai kandang basah karena kelembapan tinggi memicu jamur kulit dan luka telapak kaki."
+    },
+    {
+      "id": "marmut-sosialisasi",
+      "petType": "Marmut",
+      "petGroup": "Mamalia",
+      "category": "Aktivitas",
+      "title": "Waktu bermain lantai (floor time) marmut",
+      "summary": "Memberikan ruang gerak luas di luar kandang merangsang rasa ingin tahu dan popcorn jump marmut.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/guineapig.jpg",
+      "materials": [
+        "Pagar bermain portabel (playpen)",
+        "Terowongan kain atau kardus berlubang",
+        "Camilan daun selada romaine"
+      ],
+      "steps": [
+        "Pasang area bermain di lantai yang beralas karpet atau kain agar tidak licin.",
+        "Tata terowongan kardus dan selipkan daun selada di dalamnya untuk dijelajahi.",
+        "Biarkan marmut menjelajah dengan bebas selama 30 menit sambil diawasi."
+      ],
+      "note": "Jauhkan kabel listrik dan tanaman hias beracun dari jangkauan area bermain marmut."
+    },
+    {
+      "id": "burung-jemur",
+      "petType": "Burung Kicau",
+      "petGroup": "Unggas & Burung",
+      "category": "Kebersihan",
+      "title": "Menjemur dan memandikan burung kicau",
+      "summary": "Sinar matahari pagi merangsang pembentukan vitamin D3 alami dan menjaga bulu tetap sehat.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/bird.jpg",
+      "materials": [
+        "Botol semprot berembun halus (mist sprayer)",
+        "Wadah pemandian gantung untuk sangkar",
+        "Air bersih tanpa kaporit berlebih"
+      ],
+      "steps": [
+        "Gantung sangkar di tempat berangin teduh sebelum matahari terbit terik.",
+        "Semprot halus atau letakkan cepuk mandi agar burung membasahi sayapnya sendiri.",
+        "Jemur selama 15-30 menit di bawah sinar matahari pagi antara pukul 07.00 hingga 09.00."
+      ],
+      "note": "Hindari menjemur burung di atas pukul 10.00 karena panas terik dapat menyebabkan sengatan panas (heat stroke)."
+    },
+    {
+      "id": "burung-kandang",
+      "petType": "Burung Kicau",
+      "petGroup": "Unggas & Burung",
+      "category": "Kebersihan",
+      "title": "Membersihkan sangkar burung berkicau",
+      "summary": "Cara mencuci alas kotoran dan menjaga tenggeran tetap higienis.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/bird.jpg",
+      "materials": [
+        "Kertas koran atau karpet alas kotoran",
+        "Sikat kawat halus untuk tenggeran kayu",
+        "Air hangat bersabun ramah hewan"
+      ],
+      "steps": [
+        "Tarik baki kotoran bawah sangkar dan buang kertas alas setiap pagi.",
+        "Sikat kotoran kering yang menempel pada tenggeran kayu agar cakar burung tidak infeksi.",
+        "Cuci dan bilas cepuk makan serta minum hingga tidak licin sebelum diisi kembali."
+      ],
+      "note": "Kotoran burung yang menumpuk menghasilkan gas amonia yang berbahaya bagi kantung udara burung."
+    },
+    {
+      "id": "burung-extra-fooding",
+      "petType": "Burung Kicau",
+      "petGroup": "Unggas & Burung",
+      "category": "Nutrisi",
+      "title": "Pakan ekstra & buah untuk stamina burung",
+      "summary": "Variasi serangga dan buah segar menjaga performa suara merdu dan kelincahan burung kicau.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/bird.jpg",
+      "materials": [
+        "Jangkrik segar bersih tanpa kaki tajam",
+        "Buah pisang kepok atau pepaya matang",
+        "Kroto segar yang bersih dari semut mati"
+      ],
+      "steps": [
+        "Potong bagian kaki belakang jangkrik yang berduri sebelum diberikan ke burung.",
+        "Kupas dan potong buah segar seukuran porsi sehari lalu tancapkan di kawat sangkar.",
+        "Berikan 2-3 ekor jangkrik pagi dan sore hari sesuai kebutuhan jenis burung berkicau."
+      ],
+      "note": "Buang sisa buah yang tidak habis sebelum malam tiba agar tidak mengundang semut dan lalat ke sangkar."
+    },
+    {
+      "id": "ayam-bulu",
+      "petType": "Ayam Hias",
+      "petGroup": "Unggas & Burung",
+      "category": "Kesehatan Dasar",
+      "title": "Perawatan bulu & sanitasi ayam hias",
+      "summary": "Menjaga keindahan kilau bulu ekor dan mencegah tungau pada ayam serama atau bantam.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/chicken.jpg",
+      "materials": [
+        "Serbuk bedak anti tungau khusus unggas",
+        "Minyak kelapa atau petroleum jelly untuk sisik kaki",
+        "Spons lembut dan air hangat"
+      ],
+      "steps": [
+        "Periksa area bawah pangkal ekor dan lipatan sayap dari keberadaan kutu unggas.",
+        "Taburkan sedikit bedak anti tungau secara berkala pada area lipatan bulu.",
+        "Oleskan minyak kelapa pada sisik kaki agar kaki tidak berkerak (scaly leg mites)."
+      ],
+      "note": "Kandang yang kering dan berventilasi baik adalah pencegahan terbaik terhadap serangan kutu ayam."
+    },
+    {
+      "id": "ayam-pakan",
+      "petType": "Ayam Hias",
+      "petGroup": "Unggas & Burung",
+      "category": "Nutrisi",
+      "title": "Pakan bijian bergizi & grit untuk ayam hias",
+      "summary": "Campuran jagung pecah, beras merah, dan cangkang tiram menjaga ketahanan fisik dan kilau bulu.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/chicken.jpg",
+      "materials": [
+        "Biji-bijian campuran (jagung giling, beras merah, milet)",
+        "Grit mineral atau serpihan cangkang tiram",
+        "Sayuran hijau cacah (kangkung/bayam)"
+      ],
+      "steps": [
+        "Sediakan campuran biji bernutrisi tinggi dalam wadah gantung setinggi dada ayam.",
+        "Campurkan grit mineral untuk membantu rempela (gizzard) melumatkan biji-bijian keras.",
+        "Beri camilan sayuran hijau segar yang dicacah halus 2-3 kali seminggu."
+      ],
+      "note": "Pastikan air minum selalu jernih dan terlindung dari paparan kotoran ayam di lantai kandang."
+    },
+    {
+      "id": "ayam-tenggeran",
+      "petType": "Ayam Hias",
+      "petGroup": "Unggas & Burung",
+      "category": "Aktivitas",
+      "title": "Menyiapkan tenggeran & mandi debu ayam",
+      "summary": "Mandi debu adalah cara alami unggas membersihkan minyak berlebih dan parasit dari bulu.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/chicken.jpg",
+      "materials": [
+        "Kotak dangkal berisi pasir halus kering atau abu kayu",
+        "Kayu tenggeran bundar berdiameter 4-5 cm"
+      ],
+      "steps": [
+        "Sediakan kotak mandi debu (dust bath) di sudut kandang yang terkena cahaya matahari.",
+        "Pasang kayu tenggeran horizontal yang kokoh agar ayam hias bisa tidur di atas tanah saat malam.",
+        "Pastikan permukaan kayu tenggeran halus tanpa serpihan tajam yang melukai telapak kaki."
+      ],
+      "note": "Ayam yang rutin mandi debu memiliki bulu yang lebih lebat dan terbebas dari gatal parasit."
+    },
+    {
+      "id": "bebek-kolam",
+      "petType": "Bebek",
+      "petGroup": "Unggas & Burung",
+      "category": "Aktivitas",
+      "title": "Menyediakan kolam air bersih untuk bebek",
+      "summary": "Bebek membutuhkan akses air terbuka untuk melumasi kelenjar bulu dan membersihkan mata serta paruh.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/duck.jpg",
+      "materials": [
+        "Kolam plastik dangkal atau ember rendam lebar",
+        "Saluran pembuangan air yang lancar"
+      ],
+      "steps": [
+        "Isi kolam dengan air bersih hingga ketinggian yang memungkinkan bebek berenang santai.",
+        "Pastikan ada undakan atau jalan keluar miring agar bebek tidak terjebak di dalam kolam.",
+        "Kuras dan ganti air setiap 1-2 hari karena bebek sering buang kotoran saat berenang."
+      ],
+      "note": "Jangan biarkan anak bebek berenang tanpa pengawasan sebelum bulu anti-air dewasanya tumbuh sempurna."
+    },
+    {
+      "id": "bebek-pakan",
+      "petType": "Bebek",
+      "petGroup": "Unggas & Burung",
+      "category": "Nutrisi",
+      "title": "Pakan basah & sayuran hijau untuk bebek",
+      "summary": "Bebek wajib minum saat makan untuk mencegah tersedak oleh pakan bertekstur kering.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/duck.jpg",
+      "materials": [
+        "Pelet unggas air (waterfowl pellets)",
+        "Daun selada atau eceng gondok cincang",
+        "Wadah air minum dalam berdiameter lebar"
+      ],
+      "steps": [
+        "Letakkan wadah air minum berdampingan tepat di sebelah wadah makanan.",
+        "Campurkan sedikit air pada pelet pakan untuk mempermudah bebek menelan porsi makannya.",
+        "Taburkan potongan sayuran hijau segar di atas permukaan air kolam sebagai pengayaan pakan."
+      ],
+      "note": "Jangan pernah memberi bebek roti tawar kering karena bisa menyebabkan malnutrisi dan sindrom angel wing."
+    },
+    {
+      "id": "bebek-kandang",
+      "petType": "Bebek",
+      "petGroup": "Unggas & Burung",
+      "category": "Kebersihan",
+      "title": "Menjaga jerami kandang bebek bebas becek",
+      "summary": "Kandang yang kering mencegah infeksi jamur dan menjaga cakar bebek tetap sehat.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/duck.jpg",
+      "materials": [
+        "Jerami padi kering atau serutan kayu kasar",
+        "Garpu rumput untuk membalik alas kandang"
+      ],
+      "steps": [
+        "Pisahkan area kolam basah dengan bilik tidur kandang yang tertutup rapat.",
+        "Taburkan lapisan jerami kering baru di atas jerami lama setiap sore hari.",
+        "Keluarkan seluruh alas kandang seminggu sekali dan semprot lantai dengan desinfektan ramah hewan."
+      ],
+      "note": "Alas kandang yang becek dan berlumpur memicu infeksi radang kaki (bumblefoot) pada selaput renang bebek."
+    },
+    {
+      "id": "cupang-air",
+      "petType": "Ikan Cupang",
+      "petGroup": "Akuatik & Ikan",
+      "category": "Kebersihan",
+      "title": "Kualitas air & soliter ikan cupang",
+      "summary": "Ikan cupang membutuhkan air bersih berdaun ketapang untuk imunitas dan sirip yang utuh.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/betta.jpg",
+      "materials": [
+        "Soliter kaca min. 3-5 liter",
+        "Ekstrak daun ketapang kering olahan",
+        "Air endapan bebas klorin dan garam ikan secukupnya"
+      ],
+      "steps": [
+        "Endapkan air minimal 24 jam sebelum digunakan untuk pergantian wadah cupang.",
+        "Tambahkan sedikit ekstrak daun ketapang hingga air berwarna cokelat kekuningan hangat.",
+        "Ganti 30-50% air setiap 3-4 hari dengan menyedot kotoran di dasar wadah menggunakan selang kecil."
+      ],
+      "note": "Jangan mencampur dua cupang jantan dewasa dalam satu wadah karena akan saling menyerang hingga terluka."
+    },
+    {
+      "id": "cupang-pakan",
+      "petType": "Ikan Cupang",
+      "petGroup": "Akuatik & Ikan",
+      "category": "Nutrisi",
+      "title": "Pemberian pakan pelet & jentik cupang",
+      "summary": "Memberi porsi tepat mencegah perut kembung (bloating) dan sembelit pada ikan cupang.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/betta.jpg",
+      "materials": [
+        "Pelet mikro khusus cupang berprotein tinggi",
+        "Kutu air (Daphnia) atau jentik nyamuk bersih",
+        "Pipet plastik kecil"
+      ],
+      "steps": [
+        "Beri 3-4 butir pelet mikro dua kali sehari (pagi dan sore).",
+        "Variasikan dengan pakan hidup seperti jentik atau kutu air yang sudah dibilas air bersih.",
+        "Terapkan puasa satu hari dalam seminggu untuk melancarkan sistem pencernaan ikan."
+      ],
+      "note": "Perut cupang hanya sebesar matanya, pemberian pakan berlebihan adalah penyebab utama kematian cupang."
+    },
+    {
+      "id": "cupang-cermin",
+      "petType": "Ikan Cupang",
+      "petGroup": "Akuatik & Ikan",
+      "category": "Aktivitas",
+      "title": "Latihan flaring cermin untuk cupang",
+      "summary": "Memancing refleks membuka insang dan sirip menjaga keelastisan dasi dan sirip ekor.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/betta.jpg",
+      "materials": [
+        "Cermin saku kecil",
+        "Timer stopwatch"
+      ],
+      "steps": [
+        "Tempelkan cermin di dinding luar kaca soliter cupang.",
+        "Perhatikan saat cupang mulai menegakkan dasi, insang, dan melebarkan sirip ekornya.",
+        "Lakukan latihan ini selama 3 hingga maksimal 5 menit saja dalam sehari."
+      ],
+      "note": "Jangan biarkan cermin terpasang terus menerus karena cupang akan mengalami kelelahan dan stres berat."
+    },
+    {
+      "id": "maskoki-pakan",
+      "petType": "Ikan Mas Koki",
+      "petGroup": "Akuatik & Ikan",
+      "category": "Nutrisi",
+      "title": "Aerasi dan takaran pakan ikan mas koki",
+      "summary": "Koki rentan gangguan kantung renang sehingga memerlukan pelet tenggelam dan oksigen melimpah.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/goldfish.jpg",
+      "materials": [
+        "Pelet tenggelam (sinking pellets) khusus koki",
+        "Pompa aerator udara dengan batu aerasi",
+        "Kacang polong rebus tanpa kulit (dikupas halus)"
+      ],
+      "steps": [
+        "Rendam pelet tenggelam dalam cangkir air selama 1 menit sebelum diberikan ke akuarium.",
+        "Beri porsi yang habis dimakan dalam waktu 2 menit tanpa sisa di dasar.",
+        "Jalankan aerator 24 jam penuh untuk menjamin kadar oksigen terlarut tetap tinggi."
+      ],
+      "note": "Hindari pelet mengapung karena mas koki akan menelan banyak udara yang memicu berenang terbalik."
+    },
+    {
+      "id": "maskoki-filter",
+      "petType": "Ikan Mas Koki",
+      "petGroup": "Akuatik & Ikan",
+      "category": "Kebersihan",
+      "title": "Perawatan filter & sifon akuarium koki",
+      "summary": "Mas koki menghasilkan banyak limbah sehingga membutuhkan filtrasi mekanis dan biologis prima.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/goldfish.jpg",
+      "materials": [
+        "Selang sifon pembersih kerikil (gravel cleaner)",
+        "Busa filter mekanis dan bio ring",
+        "Ember penampung air kurasan"
+      ],
+      "steps": [
+        "Gunakan selang sifon untuk menyedot kotoran padat di sela kerikil dasar akuarium.",
+        "Ganti 20-30% air akuarium dengan air baru yang sudah diendapkan setiap minggu.",
+        "Cuci busa filter menggunakan air kurasan akuarium agar bakteri pengurai tidak mati oleh kaporit."
+      ],
+      "note": "Jangan pernah mencuci media filter biologis menggunakan air keran langsung yang mengandung klorin."
+    },
+    {
+      "id": "maskoki-renang",
+      "petType": "Ikan Mas Koki",
+      "petGroup": "Akuatik & Ikan",
+      "category": "Kesehatan Dasar",
+      "title": "Pencegahan gangguan kantung renang koki",
+      "summary": "Mendeteksi tanda sembelit dan posisi berenang miring sejak dini pada ikan mas koki.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/goldfish.jpg",
+      "materials": [
+        "Kacang polong hijau rebus empuk",
+        "Garam ikan non-iodium",
+        "Wadah karantina sementara"
+      ],
+      "steps": [
+        "Jika mas koki tampak mengapung di permukaan atau tenggelam ke dasar, puasakan selama 24 jam.",
+        "Rebus sebutir kacang polong, kupas kulit luarnya, dan potong kecil dagingnya untuk disuapkan.",
+        "Kacang polong berfungsi sebagai pencahar alami kaya serat untuk membersihkan saluran cerna ikan."
+      ],
+      "note": "Bila kondisi tidak membaik, pisahkan ke wadah karantina dangkal dengan aerasi halus dan garam ikan 1 sendok teh per galon."
+    },
+    {
+      "id": "guppy-suhu",
+      "petType": "Ikan Guppy",
+      "petGroup": "Akuatik & Ikan",
+      "category": "Kesehatan Dasar",
+      "title": "Menjaga suhu stabil dan pakan mikro guppy",
+      "summary": "Ikan guppy tropis aktif memerlukan suhu hangat stabil dan pakan berbutir halus.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/guppy.jpg",
+      "materials": [
+        "Termometer akuarium strip atau celup",
+        "Pakan serpih (flakes) atau pelet mikro berprotein tinggi",
+        "Artemia (baby brine shrimp) untuk burayak"
+      ],
+      "steps": [
+        "Pastikan suhu air berada pada rentang ideal antara 24-28 derajat Celsius.",
+        "Remas pakan serpih menjadi serbuk kecil sebelum ditebar agar pas di mulut mungil guppy.",
+        "Beri makan sedikit-sedikit 2 kali sehari agar sisa pakan tidak mencemari kualitas air."
+      ],
+      "note": "Perubahan suhu mendadak akibat air hujan dingin dapat memicu infeksi jamur bintik putih (white spot)."
+    },
+    {
+      "id": "guppy-tanaman",
+      "petType": "Ikan Guppy",
+      "petGroup": "Akuatik & Ikan",
+      "category": "Aktivitas",
+      "title": "Penataan tanaman air hidup untuk guppy",
+      "summary": "Tanaman air memberikan tempat bersembunyi alami bagi anakan burayak guppy yang baru lahir.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/guppy.jpg",
+      "materials": [
+        "Tanaman air lebat (Java Moss, Cabomba, atau Amazon Frogbit)",
+        "Lampu LED akuarium spektrum pertumbuhan"
+      ],
+      "steps": [
+        "Tanam rumpun Java Moss di sudut akuarium sebagai tempat berlindung burayak.",
+        "Biarkan tanaman mengapung seperti Frogbit menutupi sebagian permukaan air untuk menyerap nitrat.",
+        "Nyalakan lampu akuarium selama 6-8 jam sehari untuk mendukung fotosintesis tanaman."
+      ],
+      "note": "Induk guppy memiliki sifat kanibal terhadap anaknya sendiri, tanaman lebat meningkatkan peluang hidup burayak."
+    },
+    {
+      "id": "guppy-kualitas-air",
+      "petType": "Ikan Guppy",
+      "petGroup": "Akuatik & Ikan",
+      "category": "Kebersihan",
+      "title": "Penggantian air rutin 20 persen guppy",
+      "summary": "Mempertahankan parameter air stabil tanpa mengguncang keseimbangan biologi akuarium.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/guppy.jpg",
+      "materials": [
+        "Selang kecil aerator untuk siphon halus",
+        "Air endapan yang sudah diatur suhunya",
+        "Water conditioner penetral zat kimia"
+      ],
+      "steps": [
+        "Sedot kotoran di dasar akuarium menggunakan selang kecil tanpa mengagetkan ikan guppy.",
+        "Kuras hanya sekitar 20 persen volume total air akuarium setiap minggunya.",
+        "Tuang air baru secara perlahan lewat bantuan piring kecil agar arus tidak menghempas ikan."
+      ],
+      "note": "Mengganti 100 persen air sekaligus dapat merusak lapisan lendir pelindung tubuh guppy dan memicu stres."
+    },
+    {
+      "id": "kurakura-basking",
+      "petType": "Kura-kura Air",
+      "petGroup": "Akuatik & Ikan",
+      "category": "Kesehatan Dasar",
+      "title": "Area basking & lampu UV untuk kura-kura",
+      "summary": "Kura-kura air membutuhkan tempat kering berjemur untuk menyerap panas dan mengeringkan tempurung.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/turtle.jpg",
+      "materials": [
+        "Platform daratan apung atau batu pipih besar",
+        "Lampu UVB 5.0 dan lampu penghangat UVA",
+        "Termometer pengukur suhu daratan"
+      ],
+      "steps": [
+        "Pasang daratan kering yang mudah dipanjat oleh kura-kura dari dalam air.",
+        "Arahkan lampu UVB dan pemanas ke platform dengan suhu area jemur 30-32 derajat Celsius.",
+        "Nyalakan lampu selama 8-10 jam di siang hari untuk metabolisme kalsium dan vitamin D3."
+      ],
+      "note": "Tanpa paparan UVB yang cukup, tempurung kura-kura akan melunak (Metabolic Bone Disease)."
+    },
+    {
+      "id": "kurakura-pakan",
+      "petType": "Kura-kura Air",
+      "petGroup": "Akuatik & Ikan",
+      "category": "Nutrisi",
+      "title": "Variasi pelet kalsium & udang kura-kura",
+      "summary": "Kombinasi pelet bernutrisi lengkap, udang kering, dan sayuran menjaga kekuatan tempurung.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/turtle.jpg",
+      "materials": [
+        "Pelet kura-kura air diperkaya kalsium",
+        "Udang kering kecil atau cacing beku",
+        "Sayuran hijau seperti daun selada atau enceng gondok"
+      ],
+      "steps": [
+        "Beri pelet sebanyak ukuran kepala kura-kura sekali sehari untuk anakan atau 2 hari sekali untuk dewasa.",
+        "Tambahkan sedikit udang kering sebagai variasi protein hewani seminggu sekali.",
+        "Angkat sisa makanan yang tidak habis dalam waktu 15 menit agar air tidak cepat keruh."
+      ],
+      "note": "Kura-kura air hanya bisa menelan makanan saat berada di dalam air karena tidak memiliki kelenjar ludah."
+    },
+    {
+      "id": "kurakura-tempurung",
+      "petType": "Kura-kura Air",
+      "petGroup": "Akuatik & Ikan",
+      "category": "Kebersihan",
+      "title": "Membersihkan lumut tempurung kura-kura",
+      "summary": "Menghilangkan alga dan kotoran yang menempel agar kerapatan keping tempurung tetap sehat.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/turtle.jpg",
+      "materials": [
+        "Sikat gigi bekas berbulu sangat lembut",
+        "Wadah baskom air hangat dangkal"
+      ],
+      "steps": [
+        "Pegang kura-kura dengan aman di antara kaki depan dan kaki belakangnya.",
+        "Sikat tempurung atas (karapas) dan bawah (plastron) perlahan dengan gerakan memutar di bawah air mengalir.",
+        "Periksa apakah ada keping tempurung yang mengelupas secara wajar atau tanda infeksi jamur putih."
+      ],
+      "note": "Jangan pernah mencungkil kepingan tempurung yang belum lepas sendiri karena lapisan di bawahnya masih sensitif."
+    },
+    {
+      "id": "gecko-kalsium",
+      "petType": "Gecko",
+      "petGroup": "Reptil & Eksotis",
+      "category": "Kesehatan Dasar",
+      "title": "Kelembapan & suplemen kalsium gecko",
+      "summary": "Leopard gecko membutuhkan kotak lembap untuk ganti kulit dan kalsium murni untuk struktur tulang.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/gecko.jpg",
+      "materials": [
+        "Kotak sembunyi lembap (moist hide) berisi cocopeat/tisu basah",
+        "Serbuk kalsium murni tanpa vitamin D3",
+        "Tutup botol kecil untuk wadah kalsium di kandang"
+      ],
+      "steps": [
+        "Semprot isi moist hide dengan air hangat agar tetap lembap terutama saat gecko akan ganti kulit (shedding).",
+        "Sediakan tutup botol berisi serbuk kalsium murni di sudut kandang agar gecko bisa menjilatnya sewaktu-waktu.",
+        "Goyangkan jangkrik dalam wadah kalsium sebelum disuapkan ke gecko (dusting)."
+      ],
+      "note": "Sisa kulit mati yang tertinggal di ujung jari gecko harus segera dibersihkan agar peredaran darah jari tidak terputus."
+    },
+    {
+      "id": "gecko-pakan",
+      "petType": "Gecko",
+      "petGroup": "Reptil & Eksotis",
+      "category": "Nutrisi",
+      "title": "Gut loading pakan serangga leopard gecko",
+      "summary": "Memberi makan bergizi pada jangkrik atau ulat hongkong sebelum disuapkan kepada gecko.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/gecko.jpg",
+      "materials": [
+        "Jangkrik hidup atau ulat dubia ukuran pas",
+        "Wortel, kentang, dan oat untuk makanan serangga (gut load)",
+        "Pinset pakan berujung tumpul"
+      ],
+      "steps": [
+        "Beri makan jangkrik dengan irisan wortel dan oat selama 24 jam sebelum diberikan ke gecko.",
+        "Gunakan pinset tumpul untuk menyodorkan 3-5 ekor jangkrik di depan moncong gecko.",
+        "Beri makan gecko dewasa 2-3 kali seminggu pada waktu sore atau malam hari."
+      ],
+      "note": "Ukuran serangga pakan tidak boleh melebihi jarak antara kedua mata gecko agar tidak tersedak."
+    },
+    {
+      "id": "gecko-hiding",
+      "petType": "Gecko",
+      "petGroup": "Reptil & Eksotis",
+      "category": "Aktivitas",
+      "title": "Penataan suhu & kandang leopard gecko",
+      "summary": "Menyiapkan gradien suhu hangat dan dingin agar gecko dapat mengatur suhu tubuhnya sendiri.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/gecko.jpg",
+      "materials": [
+        "Heat mat penghangat bawah kandang",
+        "Termometer digital berkabel probe",
+        "Gua sembunyi kering (dry hide)"
+      ],
+      "steps": [
+        "Pasang heat mat di sepertiga dasar kandang untuk menciptakan area hangat (30-32 C).",
+        "Letakkan satu gua di area hangat dan satu gua di area sejuk (24-26 C).",
+        "Gunakan alas kertas atau ubin keramik yang mudah dibersihkan dan tidak berisiko tertelan."
+      ],
+      "note": "Jangan gunakan pasir sebagai alas leopard gecko karena pasir yang tertelan dapat memicu impaksi usus fatal."
+    },
+    {
+      "id": "sugarglider-diet",
+      "petType": "Sugar Glider",
+      "petGroup": "Reptil & Eksotis",
+      "category": "Nutrisi",
+      "title": "Menu pakan HPW & buah sugar glider",
+      "summary": "Hewan marsupial nokturnal ini membutuhkan diet kaya protein nektar dan rasio kalsium seimbang.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/sugarglider.jpg",
+      "materials": [
+        "Bubur nektar HPW (High Protein Wombaroo)",
+        "Buah segar rendah fosfor (apel, pepaya, melon)",
+        "Ulat hongkong hidup sebagai camilan protein"
+      ],
+      "steps": [
+        "Sajikan 1 sendok makan bubur HPW hangat di malam hari saat sugar glider bangun beraktivitas.",
+        "Sandingkan dengan irisan dadu buah segar beraneka warna.",
+        "Buang sisa makanan segar di pagi hari agar tidak basi dan didatangi semut."
+      ],
+      "note": "Rasio kalsium dan fosfor yang tidak seimbang dapat menyebabkan kelumpuhan kaki belakang (Hind Leg Paralysis)."
+    },
+    {
+      "id": "sugarglider-bonding",
+      "petType": "Sugar Glider",
+      "petGroup": "Reptil & Eksotis",
+      "category": "Aktivitas",
+      "title": "Teknik pouch bonding sugar glider",
+      "summary": "Membiasakan sugar glider dengan aroma tubuh pemiliknya melalui kantung kain gantung leher.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/sugarglider.jpg",
+      "materials": [
+        "Kantung bonding beritsleting dengan ventilasi kasa (bonding pouch)",
+        "Potongan kain fleece bekas pakai dengan aroma pemilik",
+        "Camilan snack yogurt drop atau ulat kering"
+      ],
+      "steps": [
+        "Masukkan sugar glider ke dalam bonding pouch di siang hari saat mereka sedang tidur lelap.",
+        "Gantungkan pouch di dada Anda selama 2-4 jam saat beraktivitas santai di rumah.",
+        "Bicaralah dengan suara lembut dan berikan sedikit camilan lewat sela bukaan pouch."
+      ],
+      "note": "Jika sugar glider mengeluarkan suara berderit keras (crabbing), jangan panik atau mengguncang kantung, tetaplah tenang."
+    },
+    {
+      "id": "sugarglider-kandang",
+      "petType": "Sugar Glider",
+      "petGroup": "Reptil & Eksotis",
+      "category": "Kebersihan",
+      "title": "Mencuci kantung tidur fleece sugar glider",
+      "summary": "Menjaga kebersihan pouch dan mainan kandang dari sisa makanan dan aroma feromon.",
+      "readingMinutes": 3,
+      "imagePath": "assets/images/sugarglider.jpg",
+      "materials": [
+        "Pouch cadangan pengganti",
+        "Sabun cuci baju bayi tanpa parfum",
+        "Air hangat"
+      ],
+      "steps": [
+        "Ganti pouch tidur dengan pouch bersih minimal seminggu sekali.",
+        "Periksa apakah ada benang kain yang terburai agar kuku jari sugar glider tidak terbelit.",
+        "Rendam dan kucek dengan sabun bayi lembut, bilas hingga bersih, dan jemur hingga kering total."
+      ],
+      "note": "Hanya gunakan bahan fleece anti serabut karena benang kain biasa bisa menjerat dan melukai jari kecil sugar glider."
+    },
+    {
+      "id": "landak-duri",
+      "petType": "Landak Mini",
+      "petGroup": "Reptil & Eksotis",
+      "category": "Kebersihan",
+      "title": "Perawatan duri & memandikan landak mini",
+      "summary": "Mandi air hangat sesekali membantu membersihkan kotoran kaki dan melembapkan kulit di sela duri.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/hedgehog.jpg",
+      "materials": [
+        "Baskom berisi air hangat suam-suam kuku setinggi 2-3 cm",
+        "Sikat gigi berbulu ekstra lembut",
+        "Sabun mandi bayi bebas busa dan minyak kelapa murni (VCO)"
+      ],
+      "steps": [
+        "Letakkan landak mini di baskom air dangkal hingga kakinya terendam rileks.",
+        "Teteskan sedikit sabun bayi pada sikat gigi basah dan sikat duri searah dari kepala ke ekor.",
+        "Bilas bersih lalu keringkan seluruh tubuhnya menggunakan handuk hangat sebelum dikembalikan ke kandang."
+      ],
+      "note": "Jangan sampai air masuk ke dalam telinga atau hidung landak mini karena dapat memicu infeksi saluran napas."
+    },
+    {
+      "id": "landak-nutrisi",
+      "petType": "Landak Mini",
+      "petGroup": "Reptil & Eksotis",
+      "category": "Nutrisi",
+      "title": "Pakan kibble rendah lemak & ulat hongkong",
+      "summary": "Landak mini adalah insektivora yang membutuhkan makanan tinggi protein hewani dan rendah lemak.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/hedgehog.jpg",
+      "materials": [
+        "Dry food kucing berkualitas berprotein tinggi (>30%) dan rendah lemak (<12%)",
+        "Ulat hongkong atau jangkrik hidup segar",
+        "Mangkuk pakan keramik berat anti tumpah"
+      ],
+      "steps": [
+        "Beri 1 hingga 2 sendok makan kibble kering pada malam hari saat landak bangun aktif.",
+        "Tambahkan 2-3 ekor ulat hongkong hidup sebagai sumber kitin untuk melancarkan cerna.",
+        "Sediakan air bersih dalam mangkuk dangkal, hindari botol gantung yang bisa merusak gigi landak."
+      ],
+      "note": "Landak mini sangat rentan mengalami obesitas yang berbahaya bagi jantungnya bila diberi pakan berlemak berlebihan."
+    },
+    {
+      "id": "landak-roda",
+      "petType": "Landak Mini",
+      "petGroup": "Reptil & Eksotis",
+      "category": "Aktivitas",
+      "title": "Olahraga malam pada running wheel solid",
+      "summary": "Running wheel berdiameter besar adalah kebutuhan mutlak untuk mencegah stres dan obesitas landak mini.",
+      "readingMinutes": 4,
+      "imagePath": "assets/images/hedgehog.jpg",
+      "materials": [
+        "Roda lari permukaan solid diameter min. 28-30 cm (Carolina Storm wheel)",
+        "Lap basah untuk pembersihan harian"
+      ],
+      "steps": [
+        "Pasang roda lari bersisi padat tanpa jeruji kawat di dalam kandang landak.",
+        "Pastikan permukaan injakan datar dan mudah dibersihkan dari kotoran kaki.",
+        "Lap permukaan roda setiap pagi karena landak mini sering buang kotoran sambil berlari kencang di malam hari."
+      ],
+      "note": "Roda berukuran kecil dapat membuat tulang belakang landak mini melengkung tidak wajar dan memicu cedera saraf."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Flutter build artifacts
+**/build/
+**/.dart_tool/
+
+# IDE
+**/.idea/
+**/.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secret / lock
+.packages
+.pub-cache/

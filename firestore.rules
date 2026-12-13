@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      allow get: if owns(uid);
+    }
+
+    match /users/{uid} {
+      allow read: if owns(uid);
+      allow create: if owns(uid) &&
+        request.resource.data.keys().hasOnly([
+          'id', 'name', 'email', 'favoritePet', 'bio', 'updatedAt'
+        ]);
+      allow update: if owns(uid) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'favoritePet', 'bio', 'updatedAt'
+        ]);
+
+      match /pets/{petId} {
+        allow read, delete: if owns(uid);
+        allow create, update: if owns(uid) &&
+          request.resource.data.keys().hasOnly(['name', 'type', 'note']) &&
+          request.resource.data.get('note', '') is string &&
+          request.resource.data.get('note', '').size() <= 300 &&
+          request.resource.data.name is string &&
+          request.resource.data.name.size() > 0 &&
+          request.resource.data.name.size() <= 40 &&
+          request.resource.data.type in [
+            'Kucing', 'Anjing', 'Kelinci', 'Hamster', 'Marmut', 'Burung Kicau',
+            'Ayam Hias', 'Bebek', 'Ikan Cupang', 'Ikan Mas Koki', 'Ikan Guppy',
+            'Kura-kura Air', 'Gecko', 'Sugar Glider', 'Landak Mini'
+          ];
+      }
+
+      match /{collection}/{entry} {
+        allow read, write: if owns(uid) &&
+          collection in ['schedules', 'history', 'favorites'];
+      }
+    }
+
+    match /guideChanges/{guideId} {
+      allow read: if request.auth != null;
+      allow create, update: if isAdmin() &&
+        (request.resource.data.keys().hasOnly(['deleted'])
+          ? (request.resource.data.deleted == true && guideId != 'anjing-jalan')
+          : validGuide(request.resource.data));
+    }
+
+    function validGuide(data) {
+      return data.keys().hasOnly([
+          'petType', 'petGroup', 'category', 'title', 'summary', 'imagePath',
+          'materials', 'steps', 'note', 'readingMinutes'
+        ]) &&
+        data.petType is string && data.petGroup is string &&
+        data.category is string && data.title is string && data.title.size() > 0 &&
+        data.summary is string && data.imagePath is string &&
+        data.materials is list && data.materials.size() > 0 &&
+        data.steps is list && data.steps.size() > 0 &&
+        data.note is string && data.readingMinutes is int &&
+        data.readingMinutes > 0;
+    }
+  }
+}
