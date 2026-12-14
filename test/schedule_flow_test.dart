@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:petcare/main.dart';
 import 'package:petcare/view/home_page.dart';
@@ -18,13 +17,11 @@ Future<void> openSchedule(
   addTearDown(tester.view.resetDevicePixelRatio);
   tester.platformDispatcher.textScaleFactorTestValue = scale;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  rootBundle.clear();
   await tester.pumpWidget(
     const PetCareApp(
-      home: PetCareShell(guideRepository: AssetGuideRepository()),
+      home: PetCareShell(guideRepository: FileGuideRepository()),
     ),
   );
-  await tester.runAsync(() => rootBundle.loadString('assets/data/guides.json'));
   await tester.pumpAndSettle();
   await tester.tap(find.text('Jadwal').last);
   await tester.pumpAndSettle();

@@ -138,18 +138,14 @@ class GuideViewModel extends ChangeNotifier {
       .toList(growable: false);
 
   Map<String, List<String>> get availablePetGroups =>
-      _catalog?.petGroups ??
-      const {
-        'Mamalia': ['Kucing', 'Anjing', 'Kelinci', 'Hamster', 'Marmut'],
-        'Unggas & Burung': ['Burung Kicau', 'Ayam Hias', 'Bebek'],
-        'Akuatik & Ikan': [
-          'Ikan Cupang',
-          'Ikan Mas Koki',
-          'Ikan Guppy',
-          'Kura-kura Air',
-        ],
-        'Reptil & Eksotis': ['Gecko', 'Sugar Glider', 'Landak Mini'],
-      };
+      _catalog?.petGroups ?? const {};
+
+  String? groupForPet(String petType) {
+    for (final entry in availablePetGroups.entries) {
+      if (entry.value.contains(petType)) return entry.key;
+    }
+    return null;
+  }
 
   List<String> get availablePets {
     if (_petGroup == 'Semua') {

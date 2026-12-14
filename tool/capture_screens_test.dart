@@ -60,13 +60,10 @@ void main() {
       RepaintBoundary(
         key: boundaryKey,
         child: const PetCareApp(
-          home: PetCareShell(guideRepository: AssetGuideRepository()),
+          home: PetCareShell(guideRepository: FileGuideRepository()),
         ),
       ),
     );
-    await tester.runAsync(() async {
-      await rootBundle.loadString('assets/data/guides.json');
-    });
     await tester.pumpAndSettle();
     final context = tester.element(find.text('PetCare'));
     await tester.runAsync(() async {

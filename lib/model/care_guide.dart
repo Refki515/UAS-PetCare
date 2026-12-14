@@ -30,7 +30,7 @@ class CareGuide {
     return CareGuide(
       id: json['id'] as String,
       petType: petType,
-      petGroup: json['petGroup'] as String? ?? resolvePetGroup(petType),
+      petGroup: json['petGroup'] as String? ?? 'Mamalia',
       category: json['category'] as String,
       title: json['title'] as String,
       summary: json['summary'] as String,
@@ -40,33 +40,5 @@ class CareGuide {
       note: json['note'] as String,
       readingMinutes: (json['readingMinutes'] as num?)?.toInt() ?? 4,
     );
-  }
-}
-
-String resolvePetGroup(String petType) {
-  switch (petType) {
-    case 'Kucing':
-    case 'Anjing':
-    case 'Kelinci':
-    case 'Hamster':
-    case 'Marmut':
-      return 'Mamalia';
-    case 'Burung':
-    case 'Burung Kicau':
-    case 'Ayam Hias':
-    case 'Bebek':
-      return 'Unggas & Burung';
-    case 'Ikan Cupang':
-    case 'Ikan Mas Koki':
-    case 'Ikan Guppy':
-    case 'Kura-kura':
-    case 'Kura-kura Air':
-      return 'Akuatik & Ikan';
-    case 'Gecko':
-    case 'Sugar Glider':
-    case 'Landak Mini':
-      return 'Reptil & Eksotis';
-    default:
-      return 'Mamalia';
   }
 }

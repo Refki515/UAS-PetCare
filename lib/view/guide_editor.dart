@@ -92,7 +92,7 @@ class _GuideEditorState extends State<_GuideEditor> {
     final guide = CareGuide(
       id: previous?.id ?? 'custom-${DateTime.now().microsecondsSinceEpoch}',
       petType: _pet,
-      petGroup: resolvePetGroup(_pet),
+      petGroup: widget.viewModel.groupForPet(_pet) ?? previous!.petGroup,
       category: _category,
       title: _title.text.trim(),
       summary: _summary.text.trim(),

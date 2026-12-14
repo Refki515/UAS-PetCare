@@ -3,7 +3,10 @@ import 'package:petcare/data/schedule_repository.dart';
 import 'package:petcare/model/care_schedule.dart';
 import 'package:petcare/viewmodel/schedule_viewmodel.dart';
 
+import 'catalog_fixture.dart';
+
 void main() {
+  final types = readGuideFixture().petTypes;
   final now = DateTime(2030, 1, 1, 8);
   CareSchedule item({String id = '', String name = 'Milo', int hour = 10}) =>
       CareSchedule(
@@ -16,6 +19,7 @@ void main() {
 
   Future<ScheduleViewModel> create([ScheduleRepository? repository]) async {
     final vm = ScheduleViewModel(
+      isKnownPetType: types.contains,
       repository: repository ?? MemoryScheduleRepository(initialSchedules: []),
       now: () => now,
     );

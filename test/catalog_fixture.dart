@@ -6,17 +6,10 @@ class FileGuideRepository extends GuideRepository {
   const FileGuideRepository();
 
   @override
-  Future<GuideCatalog> load() async {
-    // Use the real JSON fixture without a platform asset channel in unit tests.
-    final text = await File('assets/data/guides.json').readAsString();
-    return parseCatalog(text);
-  }
+  Future<GuideCatalog> load() async => readGuideFixture();
 }
 
-class AssetGuideRepository extends GuideRepository {
-  const AssetGuideRepository();
+GuideCatalog readGuideFixture() => parseCatalog(readGuideFixtureJson());
 
-  @override
-  Future<GuideCatalog> load() async =>
-      parseCatalog(File('assets/data/guides.json').readAsStringSync());
-}
+String readGuideFixtureJson() =>
+    File('assets/data/guides.json').readAsStringSync();

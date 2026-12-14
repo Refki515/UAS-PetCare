@@ -40,35 +40,6 @@ class CareSchedule {
   );
 }
 
-const schedulePetGroups = <String, List<String>>{
-  'Mamalia': ['Kucing', 'Anjing', 'Kelinci', 'Hamster', 'Marmut'],
-  'Unggas & Burung': ['Burung Kicau', 'Ayam Hias', 'Bebek'],
-  'Akuatik & Ikan': [
-    'Ikan Cupang',
-    'Ikan Mas Koki',
-    'Ikan Guppy',
-    'Kura-kura Air',
-  ],
-  'Reptil & Eksotis': ['Gecko', 'Sugar Glider', 'Landak Mini'],
-};
-
-const schedulePetTypes = [
-  'Kucing',
-  'Anjing',
-  'Kelinci',
-  'Hamster',
-  'Marmut',
-  'Burung Kicau',
-  'Ayam Hias',
-  'Bebek',
-  'Ikan Cupang',
-  'Ikan Mas Koki',
-  'Ikan Guppy',
-  'Kura-kura Air',
-  'Gecko',
-  'Sugar Glider',
-  'Landak Mini',
-];
 const scheduleActivities = [
   'Memberi makan',
   'Mengganti air minum',

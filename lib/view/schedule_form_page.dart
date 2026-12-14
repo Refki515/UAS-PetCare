@@ -9,12 +9,14 @@ class ScheduleFormPage extends StatefulWidget {
   const ScheduleFormPage({
     super.key,
     required this.viewModel,
+    required this.petGroups,
     this.initial,
     this.selectedPet,
     this.petProfiles,
   });
   final ScheduleViewModel viewModel;
   final CareSchedule? initial;
+  final Map<String, List<String>> petGroups;
   final PetProfile? selectedPet;
   final PetProfileViewModel? petProfiles;
 
@@ -28,6 +30,7 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
   late final TextEditingController _nameController;
   late final TextEditingController _noteController;
   late String _petType;
+  late final Map<String, String?> _petOptions;
   late String _activity;
   late DateTime _scheduledAt;
   late bool _reminder;
@@ -42,8 +45,19 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
       text: initial?.petName ?? widget.selectedPet?.name,
     );
     _noteController = TextEditingController(text: initial?.note ?? '');
+    _petOptions = {
+      for (final entry in widget.petGroups.entries)
+        for (final type in entry.value) type: entry.key,
+    };
+    for (final type in [
+      initial?.petType,
+      widget.selectedPet?.type,
+      ...?widget.petProfiles?.profiles.map((pet) => pet.type),
+    ].whereType<String>()) {
+      _petOptions.putIfAbsent(type, () => null);
+    }
     _petType =
-        initial?.petType ?? widget.selectedPet?.type ?? schedulePetTypes.first;
+        initial?.petType ?? widget.selectedPet?.type ?? _petOptions.keys.first;
     _activity = initial?.activity ?? scheduleActivities.first;
     _scheduledAt =
         initial?.scheduledAt ?? DateTime.now().add(const Duration(hours: 1));
@@ -72,6 +86,7 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
       ),
     );
     if (!mounted || selected == null || _saving) return;
+    _petOptions.putIfAbsent(selected.type, () => null);
     _nameController.text = selected.name;
     setState(() => _petType = selected.type);
     _petTypeField.currentState?.didChange(selected.type);
@@ -196,9 +211,7 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
                   ListenableBuilder(
                     listenable: profiles,
                     builder: (context, _) {
-                      final pets = profiles.profiles
-                          .where((pet) => schedulePetTypes.contains(pet.type))
-                          .toList();
+                      final pets = profiles.profiles;
                       if (pets.isEmpty) return const SizedBox.shrink();
                       return Align(
                         alignment: Alignment.centerLeft,
@@ -234,13 +247,15 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
                   isExpanded: true,
                   decoration: const InputDecoration(labelText: 'Jenis hewan'),
                   items: [
-                    for (final entry in schedulePetGroups.entries) ...[
-                      for (final type in entry.value)
-                        DropdownMenuItem(
-                          value: type,
-                          child: Text('$type (${entry.key})'),
+                    for (final entry in _petOptions.entries)
+                      DropdownMenuItem(
+                        value: entry.key,
+                        child: Text(
+                          entry.value == null
+                              ? entry.key
+                              : '${entry.key} (${entry.value})',
                         ),
-                    ],
+                      ),
                   ],
                   onChanged: _saving
                       ? null

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../model/care_guide.dart';
-import '../model/care_schedule.dart';
 import '../model/pet_profile.dart';
 import '../viewmodel/pet_profile_viewmodel.dart';
 import '../viewmodel/schedule_viewmodel.dart';
@@ -15,16 +13,36 @@ class PetProfilesPage extends StatelessWidget {
     required this.viewModel,
     this.scheduleViewModel,
     this.imageForPet,
+    required this.petGroups,
+    this.onRetryCatalog,
   });
 
   final PetProfileViewModel viewModel;
   final ScheduleViewModel? scheduleViewModel;
   final String? Function(String type)? imageForPet;
+  final Map<String, List<String>> petGroups;
+  final VoidCallback? onRetryCatalog;
 
   Future<void> _edit(BuildContext context, [PetProfile? pet]) async {
+    final types = {
+      ...petGroups.values.expand((types) => types),
+      if (pet != null) pet.type,
+    }.toList();
+    if (types.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Daftar jenis hewan belum dimuat.'),
+          action: onRetryCatalog == null
+              ? null
+              : SnackBarAction(label: 'Coba lagi', onPressed: onRetryCatalog!),
+        ),
+      );
+      return;
+    }
     await showDialog<void>(
       context: context,
-      builder: (_) => _PetEditor(viewModel: viewModel, initial: pet),
+      builder: (_) =>
+          _PetEditor(viewModel: viewModel, petTypes: types, initial: pet),
     );
   }
 
@@ -58,6 +76,7 @@ class PetProfilesPage extends StatelessWidget {
         builder: (_) => ScheduleFormPage(
           viewModel: schedules,
           selectedPet: pet,
+          petGroups: petGroups,
           petProfiles: viewModel,
         ),
       ),
@@ -87,6 +106,9 @@ class PetProfilesPage extends StatelessWidget {
             return _PetDetailPage(
               pet: pet,
               photo: _photoFor(pet),
+              petGroup: petGroups.keys
+                  .where((group) => petGroups[group]!.contains(pet.type))
+                  .firstOrNull,
               busy: viewModel.busy,
               error: viewModel.errorMessage,
               onEdit: () => _edit(context, pet),
@@ -262,6 +284,7 @@ class _PetDetailPage extends StatelessWidget {
   const _PetDetailPage({
     required this.pet,
     required this.photo,
+    required this.petGroup,
     required this.busy,
     required this.error,
     required this.onEdit,
@@ -271,6 +294,7 @@ class _PetDetailPage extends StatelessWidget {
 
   final PetProfile pet;
   final String? photo;
+  final String? petGroup;
   final bool busy;
   final String? error;
   final VoidCallback onEdit;
@@ -344,14 +368,15 @@ class _PetDetailPage extends StatelessWidget {
                                   value: pet.type,
                                 ),
                               ),
-                              SizedBox(
-                                width: tileWidth,
-                                child: _PetFact(
-                                  icon: Icons.category_outlined,
-                                  label: 'Kelompok',
-                                  value: resolvePetGroup(pet.type),
+                              if (petGroup case final group?)
+                                SizedBox(
+                                  width: tileWidth,
+                                  child: _PetFact(
+                                    icon: Icons.category_outlined,
+                                    label: 'Kelompok',
+                                    value: group,
+                                  ),
                                 ),
-                              ),
                             ],
                           );
                         },
@@ -524,10 +549,15 @@ class _PetFact extends StatelessWidget {
 }
 
 class _PetEditor extends StatefulWidget {
-  const _PetEditor({required this.viewModel, this.initial});
+  const _PetEditor({
+    required this.viewModel,
+    required this.petTypes,
+    this.initial,
+  });
 
   final PetProfileViewModel viewModel;
   final PetProfile? initial;
+  final List<String> petTypes;
 
   @override
   State<_PetEditor> createState() => _PetEditorState();
@@ -537,9 +567,7 @@ class _PetEditorState extends State<_PetEditor> {
   final _formKey = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.initial?.name);
   late final _note = TextEditingController(text: widget.initial?.note);
-  late String _type = schedulePetTypes.contains(widget.initial?.type)
-      ? widget.initial!.type
-      : schedulePetTypes.first;
+  late String _type = widget.initial?.type ?? widget.petTypes.first;
   bool _saving = false;
   String? _error;
 
@@ -606,7 +634,7 @@ class _PetEditorState extends State<_PetEditor> {
               isExpanded: true,
               decoration: const InputDecoration(labelText: 'Jenis hewan'),
               items: [
-                for (final type in schedulePetTypes)
+                for (final type in widget.petTypes)
                   DropdownMenuItem(value: type, child: Text(type)),
               ],
               onChanged: _saving

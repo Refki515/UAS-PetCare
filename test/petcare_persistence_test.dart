@@ -60,7 +60,11 @@ void main() {
       final repository = MemoryScheduleRepository(initialSchedules: []);
       final now = DateTime(2035, 1, 1);
       ScheduleViewModel open() {
-        final vm = ScheduleViewModel(repository: repository, now: () => now);
+        final vm = ScheduleViewModel(
+          repository: repository,
+          now: () => now,
+          isKnownPetType: readGuideFixture().petTypes.contains,
+        );
         addTearDown(vm.dispose);
         return vm;
       }

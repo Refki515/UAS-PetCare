@@ -8,6 +8,7 @@ enum ScheduleFilter { pending, completed, all }
 class ScheduleViewModel extends ChangeNotifier {
   ScheduleViewModel({
     ScheduleRepository? repository,
+    required this.isKnownPetType,
     DateTime Function()? now,
     this.scheduleReminder,
     this.cancelReminder,
@@ -15,6 +16,7 @@ class ScheduleViewModel extends ChangeNotifier {
        _now = now ?? DateTime.now;
 
   final ScheduleRepository _repository;
+  final bool Function(String) isKnownPetType;
   final DateTime Function() _now;
   final Future<bool> Function(CareSchedule schedule)? scheduleReminder;
   final Future<void> Function(String id)? cancelReminder;
@@ -85,7 +87,10 @@ class ScheduleViewModel extends ChangeNotifier {
     if (_disposed || _isLoading || _isSaving) return false;
     if (draft.petName.trim().isEmpty ||
         draft.activity.trim().isEmpty ||
-        !schedulePetTypes.contains(draft.petType)) {
+        (!isKnownPetType(draft.petType) &&
+            !_schedules.any(
+              (s) => s.id == draft.id && s.petType == draft.petType,
+            ))) {
       _errorMessage = 'Lengkapi nama hewan, jenis hewan, dan kegiatan.';
       notifyListeners();
       return false;

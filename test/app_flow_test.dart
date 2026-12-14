@@ -18,15 +18,11 @@ Future<void> openApp(
   addTearDown(tester.view.resetDevicePixelRatio);
   tester.platformDispatcher.textScaleFactorTestValue = scale;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  rootBundle.clear();
   await tester.pumpWidget(
     const PetCareApp(
-      home: PetCareShell(guideRepository: AssetGuideRepository()),
+      home: PetCareShell(guideRepository: FileGuideRepository()),
     ),
   );
-  await tester.runAsync(() async {
-    await rootBundle.loadString('assets/data/guides.json');
-  });
   await tester.pumpAndSettle();
 }
 
