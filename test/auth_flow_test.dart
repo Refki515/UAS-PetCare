@@ -11,6 +11,8 @@ import 'package:petcare/model/user_account.dart';
 import 'package:petcare/view/auth_pages.dart';
 import 'package:petcare/viewmodel/auth_viewmodel.dart';
 
+import 'catalog_fixture.dart';
+
 void main() {
   test('Reset forwards email to Firebase and masks unknown accounts', () async {
     final auth = _FakeFirebaseAuth();
@@ -138,7 +140,14 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final viewModel = AuthViewModel(repository: MemoryAuthRepository());
     addTearDown(viewModel.dispose);
-    await tester.pumpWidget(PetCareApp(home: LoginPage(viewModel: viewModel)));
+    await tester.pumpWidget(
+      PetCareApp(
+        home: LoginPage(
+          viewModel: viewModel,
+          guideRepository: const FileGuideRepository(),
+        ),
+      ),
+    );
 
     await _press(tester, 'open-register');
     await _press(tester, 'back-to-login');

@@ -20,9 +20,11 @@ PetCare menampilkan panduan perawatan hewan dan jadwal pribadi. Target Firebase 
 | Profil hewan | `users/{uid}/pets` |
 | Riwayat | `users/{uid}/history` |
 | Penambahan, edit dan penghapusan panduan | `guideChanges/{guideId}` |
-| Katalog awal | JSON dari GitHub Raw dengan cadangan aset lokal |
+| Katalog awal (jenis hewan, kelompok, kategori, dan panduan) | REST API GitHub Contents pada repositori UAS |
 
 Daftar jadwal yang kosong tetap kosong. Jadwal contoh yang sudah ada pada akun lama dapat dihapus melalui aplikasi. Perubahan Admin digabung dengan katalog awal ketika panduan dimuat. Setelah Admin mengubah panduan, akun lain dapat membuka ulang aplikasi untuk mengambil perubahan. Panduan unggulan dipertahankan untuk Beranda.
+
+Katalog dibaca melalui HTTP GET pada [REST API GitHub Contents](https://api.github.com/repos/Refki515/Modul-14-UAS-PetCare/contents/assets/data/guides.json?ref=main). File katalog berada di `assets/data/guides.json` dalam repositori sebagai data yang disajikan server dan bahan uji. APK memuat gambar antarmuka, sedangkan katalog diunduh saat aplikasi digunakan. Jika API gagal, halaman panduan menampilkan tombol **Coba lagi**. Jenis hewan yang sudah tersimpan tetap bisa dipakai pada data yang terkait.
 
 ## Profil hewan
 

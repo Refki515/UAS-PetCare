@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../model/care_schedule.dart';
 import '../model/user_account.dart';
 import '../viewmodel/auth_viewmodel.dart';
 import '../viewmodel/guide_viewmodel.dart';
@@ -24,9 +23,11 @@ class ProfilePage extends StatelessWidget {
   Future<void> _openEditProfile(BuildContext context, UserAccount user) async {
     final nameController = TextEditingController(text: user.name);
     final bioController = TextEditingController(text: user.bio);
-    String selectedPet = schedulePetTypes.contains(user.favoritePet)
-        ? user.favoritePet
-        : schedulePetTypes.first;
+    final petTypes = {
+      ...guideViewModel.allPets,
+      if (user.favoritePet.isNotEmpty) user.favoritePet,
+    }.toList();
+    String? selectedPet = user.favoritePet.isEmpty ? null : user.favoritePet;
 
     final saved = await showDialog<bool>(
       context: context,
@@ -46,7 +47,7 @@ class ProfilePage extends StatelessWidget {
                 DropdownButtonFormField<String>(
                   initialValue: selectedPet,
                   decoration: const InputDecoration(labelText: 'Hewan Utama'),
-                  items: schedulePetTypes
+                  items: petTypes
                       .map(
                         (pet) => DropdownMenuItem(value: pet, child: Text(pet)),
                       )
@@ -83,7 +84,7 @@ class ProfilePage extends StatelessWidget {
     if (saved == true) {
       final ok = await authViewModel.updateProfile(
         name: nameController.text,
-        favoritePet: selectedPet,
+        favoritePet: selectedPet ?? '',
         bio: bioController.text,
       );
       if (context.mounted) {

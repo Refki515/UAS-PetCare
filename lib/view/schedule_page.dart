@@ -12,18 +12,36 @@ class SchedulePage extends StatelessWidget {
     this.historyAction,
     this.onSimulateReminder,
     this.petProfiles,
+    required this.petGroups,
+    this.onRetryCatalog,
   });
   final ScheduleViewModel viewModel;
   final Widget? historyAction;
   final ValueChanged<CareSchedule>? onSimulateReminder;
   final PetProfileViewModel? petProfiles;
+  final Map<String, List<String>> petGroups;
+  final VoidCallback? onRetryCatalog;
 
   Future<void> _openForm(BuildContext context, [CareSchedule? schedule]) async {
+    if (schedule == null &&
+        petGroups.isEmpty &&
+        (petProfiles?.profiles.isEmpty ?? true)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Daftar jenis hewan belum dimuat.'),
+          action: onRetryCatalog == null
+              ? null
+              : SnackBarAction(label: 'Coba lagi', onPressed: onRetryCatalog!),
+        ),
+      );
+      return;
+    }
     final saved = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         builder: (_) => ScheduleFormPage(
           viewModel: viewModel,
           initial: schedule,
+          petGroups: petGroups,
           petProfiles: schedule == null ? petProfiles : null,
         ),
       ),

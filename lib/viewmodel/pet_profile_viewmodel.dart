@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
 
 import '../data/pet_profile_repository.dart';
-import '../model/care_schedule.dart';
 import '../model/pet_profile.dart';
 
 class PetProfileViewModel extends ChangeNotifier {
-  PetProfileViewModel(this._repository);
+  PetProfileViewModel(this._repository, {required this.isKnownPetType});
 
   final PetProfileRepository _repository;
+  final bool Function(String) isKnownPetType;
   List<PetProfile> _profiles = const [];
   bool _busy = false;
   bool _disposed = false;
@@ -27,7 +27,10 @@ class PetProfileViewModel extends ChangeNotifier {
     final note = profile.note.trim();
     if (name.isEmpty ||
         name.runes.length > 40 ||
-        !schedulePetTypes.contains(profile.type)) {
+        (!isKnownPetType(profile.type) &&
+            !_profiles.any(
+              (pet) => pet.id == profile.id && pet.type == profile.type,
+            ))) {
       _errorMessage = 'Isi nama dan pilih jenis hewan yang sesuai.';
       notifyListeners();
       return Future.value(false);

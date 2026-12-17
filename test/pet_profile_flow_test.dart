@@ -13,6 +13,7 @@ import 'package:petcare/viewmodel/schedule_viewmodel.dart';
 import 'catalog_fixture.dart';
 
 void main() {
+  final catalog = readGuideFixture();
   testWidgets('Tab Profil Hewan membuka koleksi dan detail yang sama', (
     tester,
   ) async {
@@ -23,7 +24,7 @@ void main() {
     await tester.pumpWidget(
       PetCareApp(
         home: PetCareShell(
-          guideRepository: const AssetGuideRepository(),
+          guideRepository: const FileGuideRepository(),
           petProfileRepository: repository,
         ),
       ),
@@ -49,8 +50,12 @@ void main() {
     'Profil hewan mengisi jadwal dan perubahan profil menjaga jadwal',
     (tester) async {
       final repository = _TestPetRepository();
-      final profiles = PetProfileViewModel(repository);
+      final profiles = PetProfileViewModel(
+        repository,
+        isKnownPetType: catalog.petTypes.contains,
+      );
       final schedules = ScheduleViewModel(
+        isKnownPetType: catalog.petTypes.contains,
         repository: MemoryScheduleRepository(initialSchedules: []),
       );
       addTearDown(profiles.dispose);
@@ -59,7 +64,12 @@ void main() {
       await schedules.load();
 
       await tester.pumpWidget(
-        MaterialApp(home: PetProfilesPage(viewModel: profiles)),
+        MaterialApp(
+          home: PetProfilesPage(
+            viewModel: profiles,
+            petGroups: catalog.petGroups,
+          ),
+        ),
       );
       await tester.tap(find.byKey(const Key('add-pet-profile')));
       await tester.pumpAndSettle();
@@ -88,13 +98,20 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
 
-      final reopened = PetProfileViewModel(repository);
+      final reopened = PetProfileViewModel(
+        repository,
+        isKnownPetType: catalog.petTypes.contains,
+      );
       addTearDown(reopened.dispose);
       await reopened.load();
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: SchedulePage(viewModel: schedules, petProfiles: reopened),
+            body: SchedulePage(
+              viewModel: schedules,
+              petProfiles: reopened,
+              petGroups: catalog.petGroups,
+            ),
           ),
         ),
       );
@@ -116,6 +133,7 @@ void main() {
         MaterialApp(
           home: PetProfilesPage(
             viewModel: reopened,
+            petGroups: catalog.petGroups,
             scheduleViewModel: schedules,
           ),
         ),

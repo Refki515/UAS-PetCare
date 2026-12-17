@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../model/care_schedule.dart';
+import '../data/guide_repository.dart';
 import '../model/user_account.dart';
 import '../viewmodel/auth_viewmodel.dart';
 
@@ -12,7 +12,12 @@ const _white = Colors.white;
 const _muted = Color(0xFF73716D);
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key, required this.viewModel});
+  const LoginPage({
+    super.key,
+    required this.viewModel,
+    this.guideRepository = const GuideRepository(),
+  });
+  final GuideRepository guideRepository;
   final AuthViewModel viewModel;
 
   @override
@@ -40,7 +45,10 @@ class _LoginPageState extends State<LoginPage> {
     widget.viewModel.clearError();
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
-        builder: (_) => RegisterPage(viewModel: widget.viewModel),
+        builder: (_) => RegisterPage(
+          viewModel: widget.viewModel,
+          guideRepository: widget.guideRepository,
+        ),
       ),
     );
     if (mounted) widget.viewModel.clearError();
@@ -225,7 +233,12 @@ class _PasswordResetDialogState extends State<_PasswordResetDialog> {
 }
 
 class RegisterPage extends StatefulWidget {
-  const RegisterPage({super.key, required this.viewModel});
+  const RegisterPage({
+    super.key,
+    required this.viewModel,
+    required this.guideRepository,
+  });
+  final GuideRepository guideRepository;
   final AuthViewModel viewModel;
 
   @override
@@ -238,19 +251,22 @@ class _RegisterPageState extends State<RegisterPage> {
   final _password = TextEditingController();
   final _confirm = TextEditingController();
   final _error = GlobalKey();
-  String _favoritePet = schedulePetTypes.first;
+  String? _favoritePet;
+  late Future<GuideCatalog> _catalogRequest = widget.guideRepository.load();
   bool _hidePassword = true;
   bool _hideConfirmation = true;
 
   Future<void> _submit() async {
     FocusScope.of(context).unfocus();
+    final pet = _favoritePet;
+    if (pet == null) return;
     final ok = await widget.viewModel.register(
       name: _name.text,
       email: _email.text,
       password: _password.text,
       confirmPassword: _confirm.text,
       role: UserRole.user,
-      favoritePet: _favoritePet,
+      favoritePet: pet,
     );
     if (!mounted) return;
     if (ok) {
@@ -308,26 +324,52 @@ class _RegisterPageState extends State<RegisterPage> {
             ),
             _FieldLabel(
               label: 'Hewan peliharaan utama',
-              child: DropdownButtonFormField<String>(
-                key: const Key('register-favorite-pet'),
-                initialValue: _favoritePet,
-                dropdownColor: _white,
-                iconEnabledColor: _text,
-                style: _fieldTextStyle,
-                isExpanded: true,
-                decoration: _fieldDecoration(
-                  Icons.pets_outlined,
-                  label: 'Hewan peliharaan utama',
-                ),
-                items: [
-                  for (final pet in schedulePetTypes)
-                    DropdownMenuItem(value: pet, child: Text(pet)),
-                ],
-                onChanged: busy
-                    ? null
-                    : (pet) {
-                        if (pet != null) setState(() => _favoritePet = pet);
-                      },
+              child: FutureBuilder<GuideCatalog>(
+                future: _catalogRequest,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState != ConnectionState.done) {
+                    return const LinearProgressIndicator(
+                      semanticsLabel: 'Memuat daftar jenis hewan',
+                    );
+                  }
+                  if (!snapshot.hasData) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Daftar jenis hewan belum bisa dimuat.'),
+                        TextButton(
+                          onPressed: () => setState(() {
+                            _catalogRequest = widget.guideRepository.load();
+                          }),
+                          child: const Text('Coba lagi'),
+                        ),
+                      ],
+                    );
+                  }
+                  final types = snapshot.data!.petTypes;
+                  return DropdownButtonFormField<String>(
+                    key: const Key('register-favorite-pet'),
+                    hint: const Text('Pilih jenis hewan'),
+                    initialValue: _favoritePet,
+                    dropdownColor: _white,
+                    iconEnabledColor: _text,
+                    style: _fieldTextStyle,
+                    isExpanded: true,
+                    decoration: _fieldDecoration(
+                      Icons.pets_outlined,
+                      label: 'Hewan peliharaan utama',
+                    ),
+                    items: [
+                      for (final pet in types)
+                        DropdownMenuItem(value: pet, child: Text(pet)),
+                    ],
+                    onChanged: busy
+                        ? null
+                        : (pet) {
+                            if (pet != null) setState(() => _favoritePet = pet);
+                          },
+                  );
+                },
               ),
             ),
             _AuthField(
@@ -363,7 +405,7 @@ class _RegisterPageState extends State<RegisterPage> {
               key: const Key('register-submit'),
               title: 'Daftar & Masuk',
               busy: busy,
-              onPressed: _submit,
+              onPressed: _favoritePet == null ? null : _submit,
             ),
             _AuthSwitch(
               label: 'Sudah punya akun?',
@@ -770,7 +812,7 @@ class _AuthSubmit extends StatelessWidget {
   });
   final String title;
   final bool busy;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) => Padding(

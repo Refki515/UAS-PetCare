@@ -60,6 +60,9 @@ class _PetCareShellState extends State<PetCareShell>
       widget.authViewModel ?? AuthViewModel();
   PetProfileViewModel? _petProfiles;
   late final _scheduleViewModel = ScheduleViewModel(
+    isKnownPetType: (type) =>
+        _viewModel.allPets.contains(type) ||
+        (_petProfiles?.profiles.any((pet) => pet.type == type) ?? false),
     repository: widget.authViewModel != null
         ? FirestoreScheduleRepository()
         : null,
@@ -80,7 +83,10 @@ class _PetCareShellState extends State<PetCareShell>
         widget.petProfileRepository ??
         (uid == null ? null : FirestorePetProfileRepository(uid));
     if (petRepository != null) {
-      _petProfiles = PetProfileViewModel(petRepository);
+      _petProfiles = PetProfileViewModel(
+        petRepository,
+        isKnownPetType: (type) => _viewModel.allPets.contains(type),
+      );
       unawaited(_petProfiles!.load());
     }
     _viewModel.loadGuides();
@@ -354,6 +360,8 @@ class _PetCareShellState extends State<PetCareShell>
                       ),
                       SchedulePage(
                         viewModel: _scheduleViewModel,
+                        petGroups: _viewModel.availablePetGroups,
+                        onRetryCatalog: _viewModel.loadGuides,
                         petProfiles: petProfiles,
                         historyAction: NotificationHistoryButton(
                           key: const Key('schedule-notification-history'),
@@ -378,6 +386,8 @@ class _PetCareShellState extends State<PetCareShell>
                           viewModel: petProfiles,
                           scheduleViewModel: _scheduleViewModel,
                           imageForPet: _viewModel.imageForPet,
+                          petGroups: _viewModel.availablePetGroups,
+                          onRetryCatalog: _viewModel.loadGuides,
                         ),
                     ],
                   ),
