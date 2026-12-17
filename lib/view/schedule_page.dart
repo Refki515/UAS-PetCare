@@ -22,10 +22,6 @@ class SchedulePage extends StatefulWidget {
   final PetProfileViewModel? petProfiles;
   final Map<String, List<String>> petGroups;
   final VoidCallback? onRetryCatalog;
-<<<<<<< Updated upstream
-
-  Future<void> _openForm(BuildContext context, [CareSchedule? schedule]) async {
-=======
 
   @override
   State<SchedulePage> createState() => _SchedulePageState();
@@ -55,7 +51,6 @@ class _SchedulePageState extends State<SchedulePage> {
     final petGroups = widget.petGroups;
     final petProfiles = widget.petProfiles;
     final onRetryCatalog = widget.onRetryCatalog;
->>>>>>> Stashed changes
     if (schedule == null &&
         petGroups.isEmpty &&
         (petProfiles?.profiles.isEmpty ?? true)) {
@@ -64,11 +59,7 @@ class _SchedulePageState extends State<SchedulePage> {
           content: const Text('Daftar jenis hewan belum dimuat.'),
           action: onRetryCatalog == null
               ? null
-<<<<<<< Updated upstream
-              : SnackBarAction(label: 'Coba lagi', onPressed: onRetryCatalog!),
-=======
               : SnackBarAction(label: 'Coba lagi', onPressed: onRetryCatalog),
->>>>>>> Stashed changes
         ),
       );
       return;

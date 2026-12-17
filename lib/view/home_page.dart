@@ -412,21 +412,6 @@ class _PetCareShellState extends State<PetCareShell>
                             ? null
                             : _openPetProfiles,
                       ),
-<<<<<<< Updated upstream
-                      if (petProfiles == null)
-                        const Center(
-                          child: Text('Masuk untuk melihat profil hewan.'),
-                        )
-                      else
-                        PetProfilesPage(
-                          viewModel: petProfiles,
-                          scheduleViewModel: _scheduleViewModel,
-                          imageForPet: _viewModel.imageForPet,
-                          petGroups: _viewModel.availablePetGroups,
-                          onRetryCatalog: _viewModel.loadGuides,
-                        ),
-=======
->>>>>>> Stashed changes
                     ],
                   ),
                 ),

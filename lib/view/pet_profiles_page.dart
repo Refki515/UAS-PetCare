@@ -11,20 +11,12 @@ class PetProfilesPage extends StatelessWidget {
     super.key,
     required this.viewModel,
     this.scheduleViewModel,
-<<<<<<< Updated upstream
-    this.imageForPet,
-=======
->>>>>>> Stashed changes
     required this.petGroups,
     this.onRetryCatalog,
   });
 
   final PetProfileViewModel viewModel;
   final ScheduleViewModel? scheduleViewModel;
-<<<<<<< Updated upstream
-  final String? Function(String type)? imageForPet;
-=======
->>>>>>> Stashed changes
   final Map<String, List<String>> petGroups;
   final VoidCallback? onRetryCatalog;
 
@@ -110,10 +102,6 @@ class PetProfilesPage extends StatelessWidget {
             }
             return _PetDetailPage(
               pet: pet,
-<<<<<<< Updated upstream
-              photo: _photoFor(pet),
-=======
->>>>>>> Stashed changes
               petGroup: petGroups.keys
                   .where((group) => petGroups[group]!.contains(pet.type))
                   .firstOrNull,
@@ -291,10 +279,6 @@ class _PetEmpty extends StatelessWidget {
 class _PetDetailPage extends StatelessWidget {
   const _PetDetailPage({
     required this.pet,
-<<<<<<< Updated upstream
-    required this.photo,
-=======
->>>>>>> Stashed changes
     required this.petGroup,
     required this.busy,
     required this.error,
@@ -304,10 +288,6 @@ class _PetDetailPage extends StatelessWidget {
   });
 
   final PetProfile pet;
-<<<<<<< Updated upstream
-  final String? photo;
-=======
->>>>>>> Stashed changes
   final String? petGroup;
   final bool busy;
   final String? error;

@@ -14,20 +14,6 @@ import 'catalog_fixture.dart';
 
 void main() {
   final catalog = readGuideFixture();
-<<<<<<< Updated upstream
-  testWidgets('Tab Profil Hewan membuka koleksi dan detail yang sama', (
-    tester,
-  ) async {
-    final repository = _TestPetRepository();
-    await repository.save(
-      const PetProfile(id: 'milo', name: 'Milo', type: 'Kucing'),
-    );
-    await tester.pumpWidget(
-      PetCareApp(
-        home: PetCareShell(
-          guideRepository: const FileGuideRepository(),
-          petProfileRepository: repository,
-=======
   testWidgets(
     'Profil membuka Profil Hewan dan tombol kembali memulihkan tab Profil',
     (tester) async {
@@ -41,7 +27,6 @@ void main() {
             guideRepository: const FileGuideRepository(),
             petProfileRepository: repository,
           ),
->>>>>>> Stashed changes
         ),
       );
       await tester.tap(find.text('Profil').last);
