@@ -91,9 +91,13 @@ void main() {
 
       await tester.tap(menu);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Hapus jadwal'));
+      await tester.tap(find.text('Pilih jadwal ini'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Hapus').last);
+      final deleteSelected = find.byKey(const Key('delete-selected-schedules'));
+      await tester.ensureVisible(deleteSelected);
+      await tester.tap(deleteSelected);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('confirm-delete-schedules')));
       await tester.pumpAndSettle();
       final schedules = tester
           .widget<SchedulePage>(find.byType(SchedulePage))

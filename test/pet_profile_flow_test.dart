@@ -14,6 +14,7 @@ import 'catalog_fixture.dart';
 
 void main() {
   final catalog = readGuideFixture();
+<<<<<<< Updated upstream
   testWidgets('Tab Profil Hewan membuka koleksi dan detail yang sama', (
     tester,
   ) async {
@@ -26,25 +27,48 @@ void main() {
         home: PetCareShell(
           guideRepository: const FileGuideRepository(),
           petProfileRepository: repository,
+=======
+  testWidgets(
+    'Profil membuka Profil Hewan dan tombol kembali memulihkan tab Profil',
+    (tester) async {
+      final repository = _TestPetRepository();
+      await repository.save(
+        const PetProfile(id: 'milo', name: 'Milo', type: 'Kucing'),
+      );
+      await tester.pumpWidget(
+        PetCareApp(
+          home: PetCareShell(
+            guideRepository: const FileGuideRepository(),
+            petProfileRepository: repository,
+          ),
+>>>>>>> Stashed changes
         ),
-      ),
-    );
-    await tester.tap(find.text('Profil Hewan'));
-    await tester.pumpAndSettle();
-    expect(find.text('Milo'), findsOneWidget);
-    await tester.tap(find.text('Milo'));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('schedule-from-pet-profile')), findsOneWidget);
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<BottomNavigationBar>(find.byType(BottomNavigationBar))
-          .currentIndex,
-      4,
-    );
-    expect(find.text('Milo'), findsOneWidget);
-  });
+      );
+      await tester.tap(find.text('Profil').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('open-pet-profiles')));
+      await tester.pumpAndSettle();
+      expect(find.text('Milo'), findsOneWidget);
+      await tester.tap(find.text('Milo'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('schedule-from-pet-profile')),
+        findsOneWidget,
+      );
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text('Milo'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<BottomNavigationBar>(find.byType(BottomNavigationBar))
+            .currentIndex,
+        4,
+      );
+      expect(find.byKey(const Key('open-pet-profiles')), findsOneWidget);
+    },
+  );
 
   testWidgets(
     'Profil hewan mengisi jadwal dan perubahan profil menjaga jadwal',

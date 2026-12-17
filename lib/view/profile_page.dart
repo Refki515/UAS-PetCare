@@ -143,6 +143,19 @@ class ProfilePage extends StatelessWidget {
         ).push<void>(MaterialPageRoute(builder: (_) => const AboutPage())),
       ),
     );
+    final openPets = onOpenPetProfiles;
+    final petProfilesTile = openPets == null
+        ? null
+        : Card(
+            child: ListTile(
+              key: const Key('open-pet-profiles'),
+              leading: Icon(Icons.pets, color: colors.onPrimaryContainer),
+              title: const Text('Profil Hewan'),
+              subtitle: const Text('Kelola hewan untuk jadwal perawatan'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: openPets,
+            ),
+          );
     return ListenableBuilder(
       listenable: Listenable.merge([
         authViewModel,
@@ -157,6 +170,7 @@ class ProfilePage extends StatelessWidget {
             children: [
               const Text('Masuk untuk melihat profil.'),
               const SizedBox(height: 16),
+              if (petProfilesTile != null) petProfilesTile,
               aboutTile,
             ],
           );
@@ -351,18 +365,9 @@ class ProfilePage extends StatelessWidget {
                 ],
               ),
             ),
-            if (onOpenPetProfiles case final openPets?) ...[
+            if (petProfilesTile != null) ...[
               const SizedBox(height: 16),
-              Card(
-                child: ListTile(
-                  key: const Key('open-pet-profiles'),
-                  leading: Icon(Icons.pets, color: colors.onPrimaryContainer),
-                  title: const Text('Profil Hewan'),
-                  subtitle: const Text('Kelola hewan untuk jadwal perawatan'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: openPets,
-                ),
-              ),
+              petProfilesTile,
             ],
             const SizedBox(height: 10),
             aboutTile,

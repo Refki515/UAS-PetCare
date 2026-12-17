@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../model/care_schedule.dart';
 import '../model/reminder_history.dart';
 import '../viewmodel/notification_history_viewmodel.dart';
+import 'wikimedia_pet_photo.dart';
 
 class NotificationHistoryButton extends StatelessWidget {
   const NotificationHistoryButton({
@@ -373,16 +374,11 @@ class _HistoryCard extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(9),
-                child: Image.asset(
-                  _petImage(entry.schedule.petType),
+                child: WikimediaPetPhoto(
+                  petType: entry.schedule.petType,
                   width: 42,
                   height: 46,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, error, stackTrace) => const SizedBox(
-                    width: 42,
-                    height: 46,
-                    child: Icon(Icons.pets_outlined),
-                  ),
+                  showCredit: false,
                 ),
               ),
               const SizedBox(width: 12),
@@ -563,14 +559,6 @@ class _ReminderDetails extends StatelessWidget {
     );
   }
 }
-
-String _petImage(String type) =>
-    'assets/images/${switch (type) {
-      'Anjing' => 'dog',
-      'Kelinci' => 'rabbit',
-      'Burung' => 'bird',
-      _ => 'cat',
-    }}.jpg';
 
 class _HistoryEmpty extends StatelessWidget {
   const _HistoryEmpty({

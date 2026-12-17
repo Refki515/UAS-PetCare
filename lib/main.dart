@@ -1,4 +1,6 @@
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -11,6 +13,20 @@ import 'viewmodel/auth_viewmodel.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    const debugToken = String.fromEnvironment('PETCARE_APP_CHECK_DEBUG_TOKEN');
+    try {
+      await FirebaseAppCheck.instance.activate(
+        providerAndroid: kDebugMode
+            ? AndroidDebugProvider(
+                debugToken: debugToken.isEmpty ? null : debugToken,
+              )
+            : const AndroidPlayIntegrityProvider(),
+      );
+    } on FirebaseException catch (error) {
+      debugPrint('Firebase App Check: ${error.code}');
+    }
+  }
   await NotificationService.instance.init();
   runApp(const PetCareApp());
 }

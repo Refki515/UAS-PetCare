@@ -28,11 +28,23 @@ Katalog dibaca melalui HTTP GET pada [REST API GitHub Contents](https://api.gith
 
 ## Profil hewan
 
-Buka tab **Profil Hewan** di navigasi bawah atau gunakan pintasan di **Profil**. Ketuk salah satu hewan untuk melihat detailnya, lalu pilih **Buat jadwal perawatan** agar nama dan jenisnya langsung terisi. Form jadwal juga menerima input manual atau pilihan dari daftar hewan tersimpan. Jadwal menyimpan salinan nama dan jenis hewan pada saat dibuat, sehingga edit atau hapus profil hewan tidak mengubah jadwal yang sudah tersimpan.
+Dari navigasi bawah, buka **Profil → Profil Hewan**. Ketuk salah satu hewan untuk melihat detailnya, lalu pilih **Buat jadwal perawatan** agar nama dan jenisnya langsung terisi. Form jadwal juga menerima input manual atau pilihan dari daftar hewan tersimpan. Jadwal menyimpan salinan nama dan jenis hewan pada saat dibuat, sehingga edit atau hapus profil hewan tidak mengubah jadwal yang sudah tersimpan.
 
 Ketuk avatar di kanan atas **Beranda** untuk membuka **Profil** akun. Halaman informasi aplikasi dapat dibuka melalui **Profil → Tentang PetCare**.
 
 Publikasikan versi terbaru `firestore.rules` untuk membuka akses koleksi `pets` bagi pemilik akun.
+
+## Tanya PetCare
+
+Buka tab **Tanya** untuk bertanya tentang makanan, kebersihan, dan perawatan rutin hewan. Chat tersedia selama sesi. Pesan yang diperlukan untuk menjawab pertanyaan dikirim ke Gemini lewat Firebase AI Logic.
+
+Di Firebase Console PetCare, aktifkan Firebase AI Logic dengan penyedia Gemini Developer API. Untuk emulator, daftarkan token debug aplikasi di App Check. Build rilis Android memakai Play Integrity. Gunakan [panduan setup Firebase AI Logic](https://firebase.google.com/docs/ai-logic/get-started?platform=flutter) untuk mengaktifkan layanan dan [panduan App Check](https://firebase.google.com/docs/app-check/flutter/debug-provider) untuk mendaftarkan emulator.
+
+## Komunitas Malang
+
+Buka **Beranda → Komunitas Malang → Cek lokasi** saat berada di Kota Malang. Pengguna bisa membaca kiriman, membuat, mengedit, dan menghapus postingan sendiri, serta memberi atau membatalkan Suka. Daftar menampilkan hingga 50 entri terbaru. Untuk menjalankan komunitas pada proyek Firebase, publikasikan revisi `firestore.rules` setelah membandingkannya dengan aturan aktif.
+
+Aplikasi mencocokkan lokasi perangkat dengan poligon Kota Malang di `assets/data/malang_boundary.json`. Poligon WGS84 bersumber dari [Batas Administrasi Jawa, Badan Informasi Geospasial](https://services-ap1.arcgis.com/wYEzTTDGwSuQQW1R/ArcGIS/rest/services/Batas_Adm_Jawa/FeatureServer/0), wilayah `Kota Malang` dengan kode Kemendagri `35.73`. Koordinat diperiksa di perangkat dan tidak dikirim ke Firestore. Aturan Firestore memeriksa akun dan kepemilikan kiriman. Pembatas lokasi berlaku di aplikasi dan bukan verifikasi domisili atau pemeriksaan GPS oleh server.
 
 ## Status pengingat
 

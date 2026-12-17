@@ -4,8 +4,9 @@ import '../model/care_schedule.dart';
 import '../viewmodel/schedule_viewmodel.dart';
 import '../viewmodel/pet_profile_viewmodel.dart';
 import 'schedule_form_page.dart';
+import 'wikimedia_pet_photo.dart';
 
-class SchedulePage extends StatelessWidget {
+class SchedulePage extends StatefulWidget {
   const SchedulePage({
     super.key,
     required this.viewModel,
@@ -21,8 +22,40 @@ class SchedulePage extends StatelessWidget {
   final PetProfileViewModel? petProfiles;
   final Map<String, List<String>> petGroups;
   final VoidCallback? onRetryCatalog;
+<<<<<<< Updated upstream
 
   Future<void> _openForm(BuildContext context, [CareSchedule? schedule]) async {
+=======
+
+  @override
+  State<SchedulePage> createState() => _SchedulePageState();
+}
+
+class _SchedulePageState extends State<SchedulePage> {
+  final _selectedIds = <String>{};
+  bool _selecting = false;
+
+  ScheduleViewModel get viewModel => widget.viewModel;
+
+  void _toggleSelection(String id) {
+    setState(() {
+      _selecting = true;
+      if (!_selectedIds.add(id)) _selectedIds.remove(id);
+    });
+  }
+
+  void _stopSelecting() {
+    setState(() {
+      _selecting = false;
+      _selectedIds.clear();
+    });
+  }
+
+  Future<void> _openForm(BuildContext context, [CareSchedule? schedule]) async {
+    final petGroups = widget.petGroups;
+    final petProfiles = widget.petProfiles;
+    final onRetryCatalog = widget.onRetryCatalog;
+>>>>>>> Stashed changes
     if (schedule == null &&
         petGroups.isEmpty &&
         (petProfiles?.profiles.isEmpty ?? true)) {
@@ -31,7 +64,11 @@ class SchedulePage extends StatelessWidget {
           content: const Text('Daftar jenis hewan belum dimuat.'),
           action: onRetryCatalog == null
               ? null
+<<<<<<< Updated upstream
               : SnackBarAction(label: 'Coba lagi', onPressed: onRetryCatalog!),
+=======
+              : SnackBarAction(label: 'Coba lagi', onPressed: onRetryCatalog),
+>>>>>>> Stashed changes
         ),
       );
       return;
@@ -60,39 +97,51 @@ class SchedulePage extends StatelessWidget {
     }
   }
 
-  Future<void> _delete(BuildContext context, CareSchedule schedule) async {
+  Future<void> _deleteSelected(List<CareSchedule> schedules) async {
+    if (viewModel.isSaving || schedules.isEmpty) return;
+    final count = schedules.length;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Hapus jadwal?'),
-        content: Text(
-          'Jadwal ${schedule.activity.toLowerCase()} untuk ${schedule.petName} akan dihapus.',
-        ),
+        title: Text('Hapus $count jadwal?'),
+        content: const Text('Jadwal yang dipilih akan dihapus.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
             child: const Text('Batal'),
           ),
           TextButton(
+            key: const Key('confirm-delete-schedules'),
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text(
-              'Hapus',
-              style: TextStyle(color: Color(0xFFB13C32)),
-            ),
+            child: const Text('Hapus'),
           ),
         ],
       ),
     );
-    if (confirmed != true || !context.mounted) return;
-    final success = await viewModel.delete(schedule);
-    if (!context.mounted) return;
+    if (confirmed != true || !mounted) return;
+    final success = await viewModel.deleteSelected(schedules);
+    if (!mounted) return;
+    final remaining = viewModel.schedules
+        .map((schedule) => schedule.id)
+        .toSet();
+    setState(() {
+      _selectedIds.retainAll(remaining);
+      if (_selectedIds.isEmpty) _selecting = false;
+    });
+    final deleted = schedules
+        .where((item) => !remaining.contains(item.id))
+        .length;
+    final feedback = deleted == count
+        ? '$deleted jadwal dihapus.'
+        : deleted > 0
+        ? '$deleted dari $count jadwal dihapus. Coba hapus sisanya lagi.'
+        : success
+        ? 'Jadwal dihapus.'
+        : 'Jadwal belum bisa dihapus. Coba lagi.';
+    final reminder = viewModel.reminderMessage;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          success
-              ? 'Jadwal dihapus.'
-              : viewModel.errorMessage ?? 'Jadwal belum bisa dihapus.',
-        ),
+        content: Text(reminder == null ? feedback : '$feedback $reminder'),
       ),
     );
   }
@@ -104,6 +153,11 @@ class SchedulePage extends StatelessWidget {
       final theme = Theme.of(context);
       final colors = theme.colorScheme;
       final schedules = viewModel.filteredSchedules;
+      final selected = schedules
+          .where((schedule) => _selectedIds.contains(schedule.id))
+          .toList();
+      final allSelected =
+          schedules.isNotEmpty && selected.length == schedules.length;
       return ListView(
         key: const PageStorageKey('schedule-scroll'),
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
@@ -116,7 +170,7 @@ class SchedulePage extends StatelessWidget {
                   style: theme.textTheme.headlineSmall,
                 ),
               ),
-              if (historyAction != null) historyAction!,
+              if (widget.historyAction case final action?) action,
             ],
           ),
           const SizedBox(height: 8),
@@ -129,7 +183,9 @@ class SchedulePage extends StatelessWidget {
           const SizedBox(height: 24),
           FilledButton.icon(
             key: const Key('add-schedule'),
-            onPressed: viewModel.isSaving ? null : () => _openForm(context),
+            onPressed: viewModel.isSaving || _selecting
+                ? null
+                : () => _openForm(context),
             icon: const Icon(Icons.add, size: 20),
             label: const Text('Tambah jadwal'),
           ),
@@ -149,7 +205,12 @@ class SchedulePage extends StatelessWidget {
                   key: Key('schedule-filter-${option.$1.name}'),
                   label: Text(option.$2),
                   selected: viewModel.filter == option.$1,
-                  onSelected: (_) => viewModel.setFilter(option.$1),
+                  onSelected: viewModel.isSaving
+                      ? null
+                      : (_) {
+                          _stopSelecting();
+                          viewModel.setFilter(option.$1);
+                        },
                 ),
             ],
           ),
@@ -164,6 +225,52 @@ class SchedulePage extends StatelessWidget {
               color: colors.onSurfaceVariant,
             ),
           ),
+          if (schedules.isNotEmpty && !viewModel.isLoading)
+            Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                if (!_selecting)
+                  TextButton.icon(
+                    key: const Key('select-schedules'),
+                    onPressed: viewModel.isSaving
+                        ? null
+                        : () => setState(() => _selecting = true),
+                    icon: const Icon(Icons.checklist_rounded, size: 20),
+                    label: const Text('Pilih jadwal'),
+                  )
+                else ...[
+                  TextButton(
+                    key: const Key('select-all-schedules'),
+                    onPressed: viewModel.isSaving
+                        ? null
+                        : () => setState(() {
+                            _selectedIds.clear();
+                            if (!allSelected) {
+                              _selectedIds.addAll(
+                                schedules.map((item) => item.id),
+                              );
+                            }
+                          }),
+                    child: Text(
+                      allSelected ? 'Batalkan pilihan' : 'Pilih semua',
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: viewModel.isSaving ? null : _stopSelecting,
+                    child: const Text('Selesai memilih'),
+                  ),
+                  FilledButton.tonalIcon(
+                    key: const Key('delete-selected-schedules'),
+                    onPressed: selected.isEmpty || viewModel.isSaving
+                        ? null
+                        : () => _deleteSelected(selected),
+                    icon: const Icon(Icons.delete_outline, size: 20),
+                    label: Text('Hapus (${selected.length})'),
+                  ),
+                ],
+              ],
+            ),
           const SizedBox(height: 16),
           if (viewModel.isLoading)
             const Padding(
@@ -210,6 +317,9 @@ class SchedulePage extends StatelessWidget {
                 child: _ScheduleCard(
                   schedule: schedules[i],
                   enabled: !viewModel.isSaving,
+                  selecting: _selecting,
+                  selected: _selectedIds.contains(schedules[i].id),
+                  onSelect: () => _toggleSelection(schedules[i].id),
                   onCompleted: () async {
                     final success = await viewModel.toggleCompleted(
                       schedules[i],
@@ -232,11 +342,11 @@ class SchedulePage extends StatelessWidget {
                     }
                   },
                   onSimulate:
-                      onSimulateReminder == null || schedules[i].isCompleted
+                      widget.onSimulateReminder == null ||
+                          schedules[i].isCompleted
                       ? null
-                      : () => onSimulateReminder!(schedules[i]),
+                      : () => widget.onSimulateReminder!(schedules[i]),
                   onEdit: () => _openForm(context, schedules[i]),
-                  onDelete: () => _delete(context, schedules[i]),
                 ),
               ),
             ],
@@ -284,34 +394,34 @@ class _ScheduleCard extends StatelessWidget {
     required this.enabled,
     required this.onCompleted,
     required this.onEdit,
-    required this.onDelete,
+    required this.selecting,
+    required this.selected,
+    required this.onSelect,
     this.onSimulate,
   });
   final CareSchedule schedule;
   final bool enabled;
   final VoidCallback onCompleted;
   final VoidCallback onEdit;
-  final VoidCallback onDelete;
+  final bool selecting;
+  final bool selected;
+  final VoidCallback onSelect;
   final VoidCallback? onSimulate;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final image = switch (schedule.petType) {
-      'Anjing' => 'dog',
-      'Kelinci' => 'rabbit',
-      'Burung' => 'bird',
-      _ => 'cat',
-    };
     final overdue =
         !schedule.isCompleted && schedule.scheduledAt.isBefore(DateTime.now());
     return Container(
       key: ValueKey('schedule-${schedule.id}'),
       padding: const EdgeInsets.fromLTRB(14, 14, 6, 12),
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: colors.outlineVariant),
+        color: selected ? colors.primaryContainer : Colors.white,
+        border: Border.all(
+          color: selected ? colors.primary : colors.outlineVariant,
+        ),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -322,16 +432,11 @@ class _ScheduleCard extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(9),
-                child: Image.asset(
-                  'assets/images/$image.jpg',
+                child: WikimediaPetPhoto(
+                  petType: schedule.petType,
                   width: 44,
                   height: 48,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, error, stackTrace) => const SizedBox(
-                    width: 44,
-                    height: 48,
-                    child: Icon(Icons.pets_outlined),
-                  ),
+                  showCredit: false,
                 ),
               ),
               const SizedBox(width: 12),
@@ -349,38 +454,39 @@ class _ScheduleCard extends StatelessWidget {
                   ],
                 ),
               ),
-              PopupMenuButton<String>(
-                key: ValueKey('schedule-menu-${schedule.id}'),
-                tooltip: 'Pilihan jadwal ${schedule.petName}',
-                enabled: enabled,
-                padding: EdgeInsets.zero,
-                icon: const Icon(Icons.more_horiz, size: 22),
-                onSelected: (value) {
-                  if (value == 'edit') {
-                    onEdit();
-                  } else if (value == 'preview') {
-                    onSimulate?.call();
-                  } else {
-                    onDelete();
-                  }
-                },
-                itemBuilder: (_) => [
-                  if (!schedule.isCompleted)
+              if (!selecting)
+                PopupMenuButton<String>(
+                  key: ValueKey('schedule-menu-${schedule.id}'),
+                  tooltip: 'Pilihan jadwal ${schedule.petName}',
+                  enabled: enabled,
+                  padding: EdgeInsets.zero,
+                  icon: const Icon(Icons.more_horiz, size: 22),
+                  onSelected: (value) {
+                    if (value == 'edit') {
+                      onEdit();
+                    } else if (value == 'preview') {
+                      onSimulate?.call();
+                    } else {
+                      onSelect();
+                    }
+                  },
+                  itemBuilder: (_) => [
+                    if (!schedule.isCompleted)
+                      const PopupMenuItem(
+                        value: 'edit',
+                        child: Text('Edit jadwal'),
+                      ),
+                    if (onSimulate != null)
+                      const PopupMenuItem(
+                        value: 'preview',
+                        child: Text('Simulasikan pengingat'),
+                      ),
                     const PopupMenuItem(
-                      value: 'edit',
-                      child: Text('Edit jadwal'),
+                      value: 'select',
+                      child: Text('Pilih jadwal ini'),
                     ),
-                  if (onSimulate != null)
-                    const PopupMenuItem(
-                      value: 'preview',
-                      child: Text('Simulasikan pengingat'),
-                    ),
-                  const PopupMenuItem(
-                    value: 'delete',
-                    child: Text('Hapus jadwal'),
-                  ),
-                ],
-              ),
+                  ],
+                ),
             ],
           ),
           const SizedBox(height: 12),
@@ -434,16 +540,31 @@ class _ScheduleCard extends StatelessWidget {
                 ),
               ),
               IconButton(
-                key: ValueKey('schedule-complete-${schedule.id}'),
-                tooltip: schedule.isCompleted
+                key: ValueKey(
+                  selecting
+                      ? 'schedule-select-${schedule.id}'
+                      : 'schedule-complete-${schedule.id}',
+                ),
+                tooltip: selecting
+                    ? (selected ? 'Batalkan pilihan' : 'Pilih jadwal')
+                    : schedule.isCompleted
                     ? 'Tandai belum selesai'
                     : 'Tandai perawatan selesai',
-                onPressed: enabled ? onCompleted : null,
+                isSelected: selecting ? selected : null,
+                onPressed: enabled
+                    ? (selecting ? onSelect : onCompleted)
+                    : null,
                 icon: Icon(
-                  schedule.isCompleted
-                      ? Icons.check_circle
-                      : Icons.radio_button_unchecked,
-                  color: schedule.isCompleted
+                  selecting
+                      ? (selected
+                            ? Icons.check_circle
+                            : Icons.radio_button_unchecked)
+                      : (schedule.isCompleted
+                            ? Icons.check_circle
+                            : Icons.radio_button_unchecked),
+                  color: selecting && selected
+                      ? colors.onPrimaryContainer
+                      : !selecting && schedule.isCompleted
                       ? const Color(0xFF38704A)
                       : colors.outline,
                   size: 28,

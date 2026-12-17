@@ -1,26 +1,19 @@
 import 'package:flutter/material.dart';
 
 import '../model/care_guide.dart';
+import 'wikimedia_pet_photo.dart';
 
 class PetCategoryChip extends StatelessWidget {
   const PetCategoryChip({
     super.key,
     required this.label,
-    required this.icon,
     required this.onTap,
-    required this.backgroundColor,
-    required this.foregroundColor,
     this.isSelected = false,
-    this.imagePath,
   });
 
   final String label;
-  final IconData icon;
   final VoidCallback onTap;
-  final Color backgroundColor;
-  final Color foregroundColor;
   final bool isSelected;
-  final String? imagePath;
 
   @override
   Widget build(BuildContext context) {
@@ -45,24 +38,12 @@ class PetCategoryChip extends StatelessWidget {
                   child: SizedBox(
                     width: 30,
                     height: 30,
-                    child: imagePath == null
-                        ? ColoredBox(
-                            color: backgroundColor,
-                            child: Icon(icon, size: 18, color: foregroundColor),
-                          )
-                        : Image.asset(
-                            imagePath!,
-                            fit: BoxFit.cover,
-                            alignment: const Alignment(0, -0.6),
-                            errorBuilder: (_, error, stackTrace) => ColoredBox(
-                              color: backgroundColor,
-                              child: Icon(
-                                icon,
-                                size: 18,
-                                color: foregroundColor,
-                              ),
-                            ),
-                          ),
+                    child: WikimediaPetPhoto(
+                      petType: label,
+                      showCredit: false,
+                      width: 30,
+                      height: 30,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 7),
@@ -100,25 +81,12 @@ class GuideCard extends StatelessWidget {
   final bool isBookmarked;
   final VoidCallback? onToggleBookmark;
 
-  Widget _image(BuildContext context, {double? width, double? height}) =>
-      Image.asset(
-        guide.imagePath,
-        width: width,
-        height: height,
-        fit: BoxFit.cover,
-        alignment: const Alignment(0, -0.55),
-        semanticLabel: guide.petType,
-        errorBuilder: (_, error, stackTrace) => Container(
-          width: width,
-          height: height,
-          color: Theme.of(context).colorScheme.primaryContainer,
-          child: Icon(
-            Icons.pets_outlined,
-            color: Theme.of(context).colorScheme.onPrimaryContainer,
-            size: featured ? 56 : 28,
-          ),
-        ),
-      );
+  Widget _image({double? width, double? height}) => WikimediaPetPhoto(
+    petType: guide.petType,
+    width: width,
+    height: height,
+    showCredit: featured,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -165,7 +133,7 @@ class GuideCard extends StatelessWidget {
                       Positioned.fill(
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(14),
-                          child: _image(context),
+                          child: _image(),
                         ),
                       ),
                       Positioned(
@@ -267,7 +235,7 @@ class GuideCard extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(9),
-                child: _image(context, width: 68, height: 88),
+                child: _image(width: 68, height: 88),
               ),
               const SizedBox(width: 13),
               Expanded(

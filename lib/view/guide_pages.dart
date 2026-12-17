@@ -6,6 +6,8 @@ import '../model/care_guide.dart';
 import '../viewmodel/guide_viewmodel.dart';
 import 'widgets.dart';
 import 'guide_editor.dart';
+import 'pet_photo_gallery_page.dart';
+import 'wikimedia_pet_photo.dart';
 
 class GuideListPage extends StatefulWidget {
   const GuideListPage({
@@ -92,7 +94,21 @@ class _GuideListPageState extends State<GuideListPage> {
                       ),
                   ],
                 ),
-                const SizedBox(height: 24),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => PetPhotoGalleryPage(
+                          initialPet: widget.viewModel.petType,
+                        ),
+                      ),
+                    ),
+                    icon: const Icon(Icons.photo_library_outlined, size: 19),
+                    label: const Text('Galeri Foto Hewan'),
+                  ),
+                ),
+                const SizedBox(height: 8),
                 TextField(
                   key: const Key('guide-search'),
                   controller: _searchController,
@@ -375,20 +391,7 @@ class GuideDetailPage extends StatelessWidget {
                       ),
                       child: AspectRatio(
                         aspectRatio: 1.07,
-                        child: Image.asset(
-                          guide.imagePath,
-                          fit: BoxFit.cover,
-                          alignment: const Alignment(0, -0.6),
-                          semanticLabel: guide.petType,
-                          errorBuilder: (_, error, stackTrace) => ColoredBox(
-                            color: colors.primaryContainer,
-                            child: Icon(
-                              Icons.pets,
-                              size: 64,
-                              color: colors.onPrimaryContainer,
-                            ),
-                          ),
-                        ),
+                        child: WikimediaPetPhoto(petType: guide.petType),
                       ),
                     ),
                     Positioned(

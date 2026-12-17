@@ -6,6 +6,7 @@ import '../data/firestore_repositories.dart';
 import '../data/guide_repository.dart';
 import '../data/guide_changes_repository.dart';
 import '../data/pet_profile_repository.dart';
+import 'community_page.dart';
 import 'guide_editor.dart';
 import '../data/notification_service.dart';
 import '../viewmodel/auth_viewmodel.dart';
@@ -13,6 +14,7 @@ import '../viewmodel/notification_history_viewmodel.dart';
 import '../viewmodel/pet_profile_viewmodel.dart';
 import 'notification_history_page.dart';
 import 'profile_page.dart';
+import 'wikimedia_pet_photo.dart';
 
 import '../model/care_guide.dart';
 import '../model/care_schedule.dart';
@@ -22,10 +24,10 @@ import 'schedule_page.dart';
 import '../viewmodel/guide_viewmodel.dart';
 import 'guide_pages.dart';
 import 'pet_profiles_page.dart';
+import 'petcare_chat_page.dart';
 import 'widgets.dart';
 
-const _profileTab = 3;
-const _petProfilesTab = 4;
+const _profileTab = 4;
 
 class PetCareShell extends StatefulWidget {
   const PetCareShell({
@@ -314,6 +316,36 @@ class _PetCareShellState extends State<PetCareShell>
     return content;
   }
 
+  void _openCommunity() {
+    final account = _authViewModel.currentUser;
+    if (account == null) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) =>
+            CommunityPage(userId: account.id, authorName: account.name),
+      ),
+    );
+  }
+
+  void _openPetProfiles() {
+    final petProfiles = _petProfiles;
+    if (petProfiles == null) return;
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => ListenableBuilder(
+          listenable: _viewModel,
+          builder: (context, _) => PetProfilesPage(
+            viewModel: petProfiles,
+            scheduleViewModel: _scheduleViewModel,
+            petGroups: _viewModel.availablePetGroups,
+            onRetryCatalog: _viewModel.loadGuides,
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -346,6 +378,7 @@ class _PetCareShellState extends State<PetCareShell>
                           onScheduleSelected: () => _viewModel.selectTab(2),
                           onOpenProfile: () =>
                               _viewModel.selectTab(_profileTab),
+                          onOpenCommunity: _uid == null ? null : _openCommunity,
                         ),
                       ),
                       _guidePanel(
@@ -370,13 +403,16 @@ class _PetCareShellState extends State<PetCareShell>
                         ),
                         onSimulateReminder: _simulateReminder,
                       ),
+                      const PetCareChatPage(),
                       ProfilePage(
                         authViewModel: _authViewModel,
                         guideViewModel: _viewModel,
                         scheduleViewModel: _scheduleViewModel,
-                        onOpenPetProfiles: () =>
-                            _viewModel.selectTab(_petProfilesTab),
+                        onOpenPetProfiles: petProfiles == null
+                            ? null
+                            : _openPetProfiles,
                       ),
+<<<<<<< Updated upstream
                       if (petProfiles == null)
                         const Center(
                           child: Text('Masuk untuk melihat profil hewan.'),
@@ -389,6 +425,8 @@ class _PetCareShellState extends State<PetCareShell>
                           petGroups: _viewModel.availablePetGroups,
                           onRetryCatalog: _viewModel.loadGuides,
                         ),
+=======
+>>>>>>> Stashed changes
                     ],
                   ),
                 ),
@@ -464,6 +502,23 @@ class _PetCareShellState extends State<PetCareShell>
                             label: 'Jadwal',
                           ),
                           BottomNavigationBarItem(
+                            icon: const Icon(Icons.chat_bubble_outline_rounded),
+                            activeIcon: Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: colors.primary,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.chat_bubble_outline_rounded,
+                                size: 20,
+                                color: colors.onPrimary,
+                              ),
+                            ),
+                            label: 'Tanya',
+                            tooltip: 'Tanya PetCare',
+                          ),
+                          BottomNavigationBarItem(
                             icon: const Icon(Icons.person_outline),
                             activeIcon: Container(
                               padding: const EdgeInsets.all(8),
@@ -478,22 +533,6 @@ class _PetCareShellState extends State<PetCareShell>
                               ),
                             ),
                             label: 'Profil',
-                          ),
-                          BottomNavigationBarItem(
-                            icon: const Icon(Icons.pets_outlined),
-                            activeIcon: Container(
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                color: colors.primary,
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(
-                                Icons.pets_outlined,
-                                size: 20,
-                                color: colors.onPrimary,
-                              ),
-                            ),
-                            label: 'Profil Hewan',
                           ),
                         ],
                       ),
@@ -517,6 +556,7 @@ class HomePage extends StatefulWidget {
     required this.scheduleViewModel,
     required this.onScheduleSelected,
     required this.onOpenProfile,
+    this.onOpenCommunity,
     required this.notificationViewModel,
     required this.onOpenNotificationHistory,
   });
@@ -525,6 +565,7 @@ class HomePage extends StatefulWidget {
   final ScheduleViewModel scheduleViewModel;
   final VoidCallback onScheduleSelected;
   final VoidCallback onOpenProfile;
+  final VoidCallback? onOpenCommunity;
   final NotificationHistoryViewModel notificationViewModel;
   final VoidCallback onOpenNotificationHistory;
   @override
@@ -605,17 +646,11 @@ class _HomePageState extends State<HomePage> {
                 },
                 padding: const EdgeInsets.all(4),
                 icon: ClipOval(
-                  child: Image.asset(
-                    'assets/images/cat.jpg',
+                  child: const WikimediaPetPhoto(
+                    petType: 'Kucing',
                     width: 40,
                     height: 40,
-                    fit: BoxFit.cover,
-                    alignment: const Alignment(0, -0.7),
-                    excludeFromSemantics: true,
-                    errorBuilder: (_, error, stackTrace) => CircleAvatar(
-                      backgroundColor: colors.primaryContainer,
-                      child: const Icon(Icons.pets),
-                    ),
+                    showCredit: false,
                   ),
                 ),
               ),
@@ -723,10 +758,6 @@ class _HomePageState extends State<HomePage> {
                   if (i > 0) const SizedBox(width: 8),
                   PetCategoryChip(
                     label: displayedPets[i],
-                    icon: Icons.pets_outlined,
-                    backgroundColor: colors.primaryContainer,
-                    foregroundColor: colors.onPrimaryContainer,
-                    imagePath: widget.viewModel.imageForPet(displayedPets[i]),
                     isSelected: displayedPets[i] == featured.petType,
                     onTap: () {
                       FocusScope.of(context).unfocus();
@@ -745,6 +776,30 @@ class _HomePageState extends State<HomePage> {
             viewModel: widget.scheduleViewModel,
             onTap: widget.onScheduleSelected,
           ),
+          if (widget.onOpenCommunity case final openCommunity?) ...[
+            const SizedBox(height: 10),
+            Card(
+              margin: EdgeInsets.zero,
+              color: Colors.white,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: BorderSide(color: colors.outlineVariant),
+              ),
+              child: ListTile(
+                key: const Key('home-community-shortcut'),
+                onTap: openCommunity,
+                leading: CircleAvatar(
+                  backgroundColor: colors.primaryContainer,
+                  foregroundColor: colors.onPrimaryContainer,
+                  child: const Icon(Icons.people_outline),
+                ),
+                title: const Text('Komunitas'),
+                subtitle: const Text('Tanya dan berbagi soal hewan'),
+                trailing: const Icon(Icons.chevron_right),
+              ),
+            ),
+          ],
           const SizedBox(height: 23),
           Text('Panduan pilihan', style: theme.textTheme.titleSmall),
           const SizedBox(height: 6),

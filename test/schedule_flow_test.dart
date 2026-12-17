@@ -87,21 +87,75 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Luna baru'), findsOneWidget);
 
-      await tester.tap(find.byKey(ValueKey('schedule-menu-${saved.id}')));
+      ScaffoldMessenger.of(
+        tester.element(find.byType(SchedulePage)),
+      ).clearSnackBars();
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Hapus jadwal'));
+      await tester.pump(const Duration(seconds: 5));
+      final select = find.byKey(const Key('select-schedules'));
+      await tester.ensureVisible(select);
+      await tester.tap(select);
+      await tester.pumpAndSettle();
+      final circle = find.byKey(ValueKey('schedule-select-${saved.id}'));
+      await Scrollable.ensureVisible(tester.element(circle), alignment: 0.4);
+      await tester.pumpAndSettle();
+      await tester.tap(circle);
+      await tester.pumpAndSettle();
+      expect(vm.schedules.length, 3);
+      final delete = find.byKey(const Key('delete-selected-schedules'));
+      await tester.ensureVisible(delete);
+      await tester.tap(delete);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Batal').last);
       await tester.pumpAndSettle();
-      expect(find.text('Luna baru'), findsOneWidget);
-      await tester.tap(find.byKey(ValueKey('schedule-menu-${saved.id}')));
+      expect(vm.schedules.length, 3);
+      await tester.tap(delete);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Hapus jadwal'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Hapus').last);
+      await tester.tap(find.byKey(const Key('confirm-delete-schedules')));
       await tester.pumpAndSettle();
       expect(find.text('Belum ada perawatan selesai'), findsOneWidget);
       expect(vm.schedules.length, 2);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Pilih semua dapat dibatalkan dan hanya menghapus setelah konfirmasi',
+    (tester) async {
+      await openSchedule(tester, width: 320, scale: 1.25);
+      final vm = tester
+          .widget<SchedulePage>(find.byType(SchedulePage))
+          .viewModel;
+      ScaffoldMessenger.of(
+        tester.element(find.byType(SchedulePage)),
+      ).clearSnackBars();
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 5));
+      final select = find.byKey(const Key('select-schedules'));
+      await tester.ensureVisible(select);
+      await tester.tap(select);
+      await tester.pumpAndSettle();
+      final all = find.byKey(const Key('select-all-schedules'));
+      final delete = find.byKey(const Key('delete-selected-schedules'));
+      await tester.ensureVisible(all);
+      await tester.tap(all);
+      await tester.pumpAndSettle();
+      expect(find.text('Hapus (2)'), findsOneWidget);
+      expect(vm.schedules.length, 2);
+
+      await tester.tap(all);
+      await tester.pumpAndSettle();
+      expect(find.text('Hapus (0)'), findsOneWidget);
+
+      await tester.tap(all);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(delete);
+      await tester.tap(delete);
+      await tester.pumpAndSettle();
+      expect(find.text('Hapus 2 jadwal?'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('confirm-delete-schedules')));
+      await tester.pumpAndSettle();
+      expect(vm.schedules, isEmpty);
       expect(tester.takeException(), isNull);
     },
   );
@@ -156,12 +210,12 @@ void main() {
       'Beranda',
       'Panduan',
       'Jadwal',
+      'Tanya',
       'Profil',
-      'Profil Hewan',
     ]);
-    await tester.tap(find.text('Profil Hewan').last);
+    await tester.tap(find.text('Tanya').last);
     await tester.pumpAndSettle();
-    expect(find.text('Masuk untuk melihat profil hewan.'), findsOneWidget);
+    expect(find.byKey(const Key('petcare-chat-input')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

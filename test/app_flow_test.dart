@@ -47,7 +47,7 @@ void main() {
       await tester.tap(find.byKey(const Key('home-open-profile')));
       await tester.pumpAndSettle();
       final bottomNav = find.byType(BottomNavigationBar);
-      expect(tester.widget<BottomNavigationBar>(bottomNav).currentIndex, 3);
+      expect(tester.widget<BottomNavigationBar>(bottomNav).currentIndex, 4);
       expect(find.text('Masuk untuk melihat profil.'), findsOneWidget);
       await tester.tap(find.byKey(const Key('profile-open-about')));
       await tester.pumpAndSettle();
@@ -62,11 +62,11 @@ void main() {
 
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
-      expect(tester.widget<BottomNavigationBar>(bottomNav).currentIndex, 3);
+      expect(tester.widget<BottomNavigationBar>(bottomNav).currentIndex, 4);
       await tester.tap(find.text('Panduan').last);
       await tester.pumpAndSettle();
       expect(find.text('Semua hewan · 3 panduan'), findsOneWidget);
-      await tester.tap(find.text('Profil Hewan').last);
+      await tester.tap(find.text('Tanya').last);
       await tester.pumpAndSettle();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();

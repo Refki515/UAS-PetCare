@@ -56,7 +56,9 @@ class FirestoreScheduleRepository implements ScheduleRepository {
   Future<List<CareSchedule>> load() async {
     final col = _collection;
     final snap = await col.get();
-    return snap.docs.map((doc) => _fromMap(doc.data())).toList();
+    return snap.docs
+        .map((doc) => _fromMap({...doc.data(), 'id': doc.id}))
+        .toList();
   }
 
   @override

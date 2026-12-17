@@ -142,10 +142,37 @@ class ScheduleViewModel extends ChangeNotifier {
     });
   }
 
-  Future<bool> delete(CareSchedule schedule) => _write(() async {
-    await _repository.delete(schedule.id);
-    await cancelReminder?.call(schedule.id);
-  });
+  Future<bool> delete(CareSchedule schedule) => deleteSelected([schedule]);
+
+  Future<bool> deleteSelected(List<CareSchedule> schedules) {
+    if (schedules.isEmpty) return Future.value(false);
+    if (_disposed || _isLoading || _isSaving) return Future.value(false);
+    reminderMessage = null;
+    return _write(() async {
+      var failed = false;
+      var reminderFailed = false;
+      for (final schedule in schedules) {
+        try {
+          await _repository.delete(schedule.id);
+        } catch (_) {
+          failed = true;
+          continue;
+        }
+        _schedules = _schedules
+            .where((item) => item.id != schedule.id)
+            .toList();
+        try {
+          await cancelReminder?.call(schedule.id);
+        } catch (_) {
+          reminderFailed = true;
+        }
+      }
+      if (reminderFailed) {
+        reminderMessage = 'Sebagian pengingat belum bisa dibatalkan.';
+      }
+      if (failed) throw StateError('Sebagian jadwal belum terhapus.');
+    });
+  }
 
   Future<bool> _write(Future<void> Function() operation) async {
     if (_disposed || _isLoading || _isSaving) return false;

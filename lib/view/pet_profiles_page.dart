@@ -4,22 +4,27 @@ import '../model/pet_profile.dart';
 import '../viewmodel/pet_profile_viewmodel.dart';
 import '../viewmodel/schedule_viewmodel.dart';
 import 'schedule_form_page.dart';
-
-const _catPortrait = 'assets/images/auth_kitten.webp';
+import 'wikimedia_pet_photo.dart';
 
 class PetProfilesPage extends StatelessWidget {
   const PetProfilesPage({
     super.key,
     required this.viewModel,
     this.scheduleViewModel,
+<<<<<<< Updated upstream
     this.imageForPet,
+=======
+>>>>>>> Stashed changes
     required this.petGroups,
     this.onRetryCatalog,
   });
 
   final PetProfileViewModel viewModel;
   final ScheduleViewModel? scheduleViewModel;
+<<<<<<< Updated upstream
   final String? Function(String type)? imageForPet;
+=======
+>>>>>>> Stashed changes
   final Map<String, List<String>> petGroups;
   final VoidCallback? onRetryCatalog;
 
@@ -105,7 +110,10 @@ class PetProfilesPage extends StatelessWidget {
             }
             return _PetDetailPage(
               pet: pet,
+<<<<<<< Updated upstream
               photo: _photoFor(pet),
+=======
+>>>>>>> Stashed changes
               petGroup: petGroups.keys
                   .where((group) => petGroups[group]!.contains(pet.type))
                   .firstOrNull,
@@ -125,9 +133,6 @@ class PetProfilesPage extends StatelessWidget {
       ),
     );
   }
-
-  String? _photoFor(PetProfile pet) =>
-      pet.type == 'Kucing' ? _catPortrait : imageForPet?.call(pet.type);
 
   Widget _addButton(BuildContext context) => FilledButton.icon(
     key: const Key('add-pet-profile'),
@@ -192,7 +197,10 @@ class PetProfilesPage extends StatelessWidget {
                             dimension: 50,
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(10),
-                              child: _PetPhoto(path: _photoFor(pet)),
+                              child: WikimediaPetPhoto(
+                                petType: pet.type,
+                                showCredit: false,
+                              ),
                             ),
                           ),
                           title: Text(pet.name),
@@ -258,7 +266,7 @@ class _PetEmpty extends StatelessWidget {
     final theme = Theme.of(context);
     return Column(
       children: [
-        const _PetPortrait(photo: _catPortrait, cutout: true),
+        const _PetPortrait(petType: 'Kucing'),
         const SizedBox(height: 26),
         Text(
           'Belum ada profil hewan.',
@@ -283,7 +291,10 @@ class _PetEmpty extends StatelessWidget {
 class _PetDetailPage extends StatelessWidget {
   const _PetDetailPage({
     required this.pet,
+<<<<<<< Updated upstream
     required this.photo,
+=======
+>>>>>>> Stashed changes
     required this.petGroup,
     required this.busy,
     required this.error,
@@ -293,7 +304,10 @@ class _PetDetailPage extends StatelessWidget {
   });
 
   final PetProfile pet;
+<<<<<<< Updated upstream
   final String? photo;
+=======
+>>>>>>> Stashed changes
   final String? petGroup;
   final bool busy;
   final String? error;
@@ -325,7 +339,7 @@ class _PetDetailPage extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 10, 20, 24),
             children: [
-              _PetPortrait(photo: photo, cutout: photo == _catPortrait),
+              _PetPortrait(petType: pet.type),
               DecoratedBox(
                 decoration: BoxDecoration(
                   color: Colors.white,
@@ -342,7 +356,7 @@ class _PetDetailPage extends StatelessWidget {
                       Text(pet.name, style: theme.textTheme.headlineMedium),
                       const SizedBox(height: 4),
                       Text(
-                        photo == null ? pet.type : 'Ilustrasi jenis hewan',
+                        'Ilustrasi jenis hewan',
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: colors.onSurfaceVariant,
                         ),
@@ -419,14 +433,12 @@ class _PetDetailPage extends StatelessWidget {
 }
 
 class _PetPortrait extends StatelessWidget {
-  const _PetPortrait({required this.photo, required this.cutout});
+  const _PetPortrait({required this.petType});
 
-  final String? photo;
-  final bool cutout;
+  final String petType;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return LayoutBuilder(
       builder: (context, constraints) {
         final height = (constraints.maxWidth * .74).clamp(170.0, 280.0);
@@ -438,63 +450,11 @@ class _PetPortrait extends StatelessWidget {
           child: SizedBox(
             width: constraints.maxWidth,
             height: height,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                ColoredBox(color: colors.primaryContainer),
-                if (cutout)
-                  Align(
-                    alignment: const Alignment(0, .78),
-                    child: Container(
-                      width: height * .90,
-                      height: 26,
-                      decoration: BoxDecoration(
-                        color: colors.primary.withValues(alpha: .30),
-                        shape: BoxShape.rectangle,
-                        borderRadius: BorderRadius.all(
-                          Radius.elliptical(height * .45, 13),
-                        ),
-                      ),
-                    ),
-                  ),
-                Padding(
-                  padding: cutout ? const EdgeInsets.all(10) : EdgeInsets.zero,
-                  child: _PetPhoto(path: photo, cutout: cutout),
-                ),
-              ],
-            ),
+            child: WikimediaPetPhoto(petType: petType),
           ),
         );
       },
     );
-  }
-}
-
-class _PetPhoto extends StatelessWidget {
-  const _PetPhoto({this.path, this.cutout = false});
-
-  final String? path;
-  final bool cutout;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final fallback = ColoredBox(
-      color: colors.primaryContainer,
-      child: Center(
-        child: Icon(Icons.pets_outlined, color: colors.onPrimaryContainer),
-      ),
-    );
-    if (path case final asset?) {
-      return Image.asset(
-        asset,
-        fit: cutout ? BoxFit.contain : BoxFit.cover,
-        alignment: const Alignment(0, -.30),
-        excludeFromSemantics: true,
-        errorBuilder: (_, _, _) => fallback,
-      );
-    }
-    return fallback;
   }
 }
 
